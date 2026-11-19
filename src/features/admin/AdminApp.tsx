@@ -58,6 +58,10 @@ function RsvpRow({
   const [error, setError] = useState<string | null>(null);
   const [removing, setRemoving] = useState(false);
   const [removeError, setRemoveError] = useState<string | null>(null);
+  const [editingName, setEditingName] = useState(false);
+  const [fullName, setFullName] = useState(guest.fullName);
+  const [nameSaving, setNameSaving] = useState(false);
+  const [nameError, setNameError] = useState<string | null>(null);
   useEffect(() => {
     setAttendance(guest.ceremonyStatus ?? guest.receptionStatus ?? "pending");
     setDietary(guest.dietaryRequirements);
@@ -98,6 +102,17 @@ function RsvpRow({
     } catch (error) {
       setRemoveError(error instanceof Error ? error.message : "Unable to remove this guest.");
     } finally { setRemoving(false); }
+  };
+  const saveName = async () => {
+    setNameSaving(true);
+    setNameError(null);
+    try {
+      await request(`/households/${household.id}/members`, { method: "PATCH", body: JSON.stringify({ guestId: guest.id, fullName }) });
+      setEditingName(false);
+      await onMemberAdded();
+    } catch (value) {
+      setNameError(value instanceof Error ? value.message : "Unable to update this guest name.");
+    } finally { setNameSaving(false); }
   };
   const label = attendanceLabel(guest);
   return (
@@ -165,6 +180,13 @@ function RsvpRow({
                 <p className="admin-eyebrow">Admin response</p>
                 <h2 id={`manage-${guest.id}`}>RSVP for {guest.fullName}</h2>
                 <p className="admin-modal-intro">Enter the same details a guest would submit through the RSVP form.</p>
+                <div className="admin-edit-name">
+                  {editingName ? <>
+                    <label htmlFor={`guest-name-${guest.id}`}>Guest name<input id={`guest-name-${guest.id}`} value={fullName} maxLength={200} onChange={(event) => setFullName(event.target.value)} /></label>
+                    <div className="admin-modal-actions"><button onClick={saveName} disabled={nameSaving}>{nameSaving ? "Saving…" : "Save name"}</button><button className="admin-secondary" onClick={() => { setEditingName(false); setFullName(guest.fullName); setNameError(null); }}>Cancel</button></div>
+                    {nameError && <p className="admin-error" role="alert">{nameError}</p>}
+                  </> : <button className="admin-secondary" onClick={() => setEditingName(true)}>Edit guest name</button>}
+                </div>
                 <label>Attendance
                   <select value={attendance} onChange={(event) => setAttendance(event.target.value)}>
                     <option value="pending">No response</option>

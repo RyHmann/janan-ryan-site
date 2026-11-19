@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { z } from 'astro/zod';
-import { addHouseholdMember, removeHouseholdMember } from '../../../../../lib/admin/server/repository';
+import { addHouseholdMember, removeHouseholdMember, updateHouseholdMember } from '../../../../../lib/admin/server/repository';
 import { json, requireAdmin, sameOrigin } from '../../../../../lib/admin/server/auth';
 export const prerender = false;
 export const POST: APIRoute = async (context) => {
@@ -18,4 +18,12 @@ export const DELETE: APIRoute = async (context) => {
 	if (!parsed.success) return json({ error: 'Choose a guest to remove.' }, 400);
 	try { await removeHouseholdMember(context.params.id!, parsed.data.guestId); return json({ ok: true }); }
 	catch (error) { console.error('Unable to remove household member', error); return json({ error: error instanceof Error ? error.message : 'Unable to remove this household member.' }, 400); }
+};
+export const PATCH: APIRoute = async (context) => {
+	if (!sameOrigin(context.request, context.url)) return json({ error: 'Invalid request origin.' }, 403);
+	if (!(await requireAdmin(context))) return json({ error: 'Admin access is required.' }, 401);
+	const parsed = z.object({ guestId: z.uuid(), fullName: z.string().trim().min(1).max(200) }).safeParse(await context.request.json().catch(() => null));
+	if (!parsed.success) return json({ error: 'Enter a valid guest name.' }, 400);
+	try { await updateHouseholdMember(context.params.id!, parsed.data.guestId, parsed.data.fullName); return json({ ok: true }); }
+	catch (error) { console.error('Unable to update household member', error); return json({ error: error instanceof Error ? error.message : 'Unable to update this guest.' }, 400); }
 };
