@@ -40,9 +40,9 @@ export async function addHouseholdMember(householdId: string, fullName: string) 
 	return data.id as string;
 }
 export async function updateHouseholdMember(householdId: string, guestId: string, fullName: string) {
-	const { data, error } = await getSupabaseAdmin().from('guests').update({ full_name: fullName }).eq('id', guestId).eq('household_id', householdId).select('id').maybeSingle();
+	const { data, error } = await getSupabaseAdmin().from('guests').update({ full_name: fullName }).eq('id', guestId).eq('household_id', householdId).select('id, full_name').maybeSingle();
 	if (error) throw error;
-	if (!data) throw new Error('Guest not found');
+	if (!data || data.full_name !== fullName) throw new Error('Guest not found');
 }
 export async function removeHouseholdMember(householdId: string, guestId: string) {
 	const db = getSupabaseAdmin();

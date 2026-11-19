@@ -67,7 +67,8 @@ function RsvpRow({
     setDietary(guest.dietaryRequirements);
     setDietaryOther(guest.dietaryOther);
     setComments(household.additionalComments);
-  }, [guest.ceremonyStatus, guest.receptionStatus, guest.dietaryRequirements, guest.dietaryOther, household.additionalComments]);
+    setFullName(guest.fullName);
+  }, [guest.fullName, guest.ceremonyStatus, guest.receptionStatus, guest.dietaryRequirements, guest.dietaryOther, household.additionalComments]);
   const save = async () => {
     setSaving(true);
     setError(null);
