@@ -60,6 +60,7 @@ function RsvpRow({
   const [removeError, setRemoveError] = useState<string | null>(null);
   const [editingName, setEditingName] = useState(false);
   const [fullName, setFullName] = useState(guest.fullName);
+  const [householdName, setHouseholdName] = useState(household.displayName);
   const [nameSaving, setNameSaving] = useState(false);
   const [nameError, setNameError] = useState<string | null>(null);
   useEffect(() => {
@@ -68,7 +69,8 @@ function RsvpRow({
     setDietaryOther(guest.dietaryOther);
     setComments(household.additionalComments);
     setFullName(guest.fullName);
-  }, [guest.fullName, guest.ceremonyStatus, guest.receptionStatus, guest.dietaryRequirements, guest.dietaryOther, household.additionalComments]);
+    setHouseholdName(household.displayName);
+  }, [guest.fullName, guest.ceremonyStatus, guest.receptionStatus, guest.dietaryRequirements, guest.dietaryOther, household.additionalComments, household.displayName]);
   const save = async () => {
     setSaving(true);
     setError(null);
@@ -108,7 +110,7 @@ function RsvpRow({
     setNameSaving(true);
     setNameError(null);
     try {
-      await request(`/households/${household.id}/members`, { method: "PATCH", body: JSON.stringify({ guestId: guest.id, fullName }) });
+      await request(`/households/${household.id}/members`, { method: "PATCH", body: JSON.stringify({ guestId: guest.id, fullName, householdName }) });
       setEditingName(false);
       await onMemberAdded();
     } catch (value) {
@@ -184,9 +186,10 @@ function RsvpRow({
                 <div className="admin-edit-name">
                   {editingName ? <>
                     <label htmlFor={`guest-name-${guest.id}`}>Guest name<input id={`guest-name-${guest.id}`} value={fullName} maxLength={200} onChange={(event) => setFullName(event.target.value)} /></label>
-                    <div className="admin-modal-actions"><button onClick={saveName} disabled={nameSaving}>{nameSaving ? "Saving…" : "Save name"}</button><button className="admin-secondary" onClick={() => { setEditingName(false); setFullName(guest.fullName); setNameError(null); }}>Cancel</button></div>
+                    <label htmlFor={`household-name-${guest.id}`}>Household name<input id={`household-name-${guest.id}`} value={householdName} maxLength={200} onChange={(event) => setHouseholdName(event.target.value)} /></label>
+                    <div className="admin-modal-actions"><button onClick={saveName} disabled={nameSaving}>{nameSaving ? "Saving…" : "Update guest"}</button><button className="admin-secondary" onClick={() => { setEditingName(false); setFullName(guest.fullName); setHouseholdName(household.displayName); setNameError(null); }}>Cancel</button></div>
                     {nameError && <p className="admin-error" role="alert">{nameError}</p>}
-                  </> : <button className="admin-secondary" onClick={() => setEditingName(true)}>Edit guest name</button>}
+                  </> : <button className="admin-secondary" onClick={() => setEditingName(true)}>Update guest</button>}
                 </div>
                 <label>Attendance
                   <select value={attendance} onChange={(event) => setAttendance(event.target.value)}>

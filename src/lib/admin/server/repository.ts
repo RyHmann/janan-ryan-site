@@ -39,10 +39,14 @@ export async function addHouseholdMember(householdId: string, fullName: string) 
 	if (error) throw error;
 	return data.id as string;
 }
-export async function updateHouseholdMember(householdId: string, guestId: string, fullName: string) {
-	const { data, error } = await getSupabaseAdmin().from('guests').update({ full_name: fullName }).eq('id', guestId).eq('household_id', householdId).select('id, full_name').maybeSingle();
+export async function updateGuestDisplay(householdId: string, guestId: string, fullName: string, householdName: string) {
+	const { error } = await getSupabaseAdmin().rpc('update_admin_guest_display', {
+		p_household_id: householdId,
+		p_guest_id: guestId,
+		p_full_name: fullName,
+		p_display_name: householdName,
+	});
 	if (error) throw error;
-	if (!data || data.full_name !== fullName) throw new Error('Guest not found');
 }
 export async function removeHouseholdMember(householdId: string, guestId: string) {
 	const db = getSupabaseAdmin();
