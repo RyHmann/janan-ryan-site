@@ -31,6 +31,11 @@ export async function createHousehold(input: { displayName: string; primaryEmail
 	const { data, error } = await getSupabaseAdmin().rpc('create_admin_household', { p_display_name: input.displayName, p_primary_email: input.primaryEmail, p_guests: input.guests });
 	if (error) throw error; return data as string;
 }
+export async function updateHouseholdEmail(householdId: string, email: string) {
+	const { data, error } = await getSupabaseAdmin().from('households').update({ primary_email: email.trim().toLowerCase() }).eq('id', householdId).select('id').maybeSingle();
+	if (error) throw error;
+	if (!data) throw new Error('Household not found');
+}
 export async function addHouseholdMember(householdId: string, fullName: string) {
 	const db = getSupabaseAdmin();
 	const { data: existing, error: existingError } = await db.from('guests').select('display_order').eq('household_id', householdId).order('display_order', { ascending: false }).limit(1).maybeSingle();

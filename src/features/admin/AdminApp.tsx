@@ -35,18 +35,72 @@ const attendanceLabel = (guest: AdminHousehold["guests"][number]) => {
   if (statuses.length > 0 && statuses.every((status) => status === "declined")) return "Not attending";
   return "Awaiting response";
 };
+function HouseholdControls({ household, refresh, invite, setInvite }: {
+  household: AdminHousehold;
+  refresh: () => Promise<unknown>;
+  invite: { householdId: string; url: string } | null;
+  setInvite: (value: { householdId: string; url: string } | null) => void;
+}) {
+  const [email, setEmail] = useState(household.primaryEmail);
+  const [expiresOn, setExpiresOn] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => setEmail(household.primaryEmail), [household.primaryEmail]);
+  const run = async (action: () => Promise<void>) => {
+    setBusy(true); setError(null); setMessage(null);
+    try { await action(); } catch (value) { setError(value instanceof Error ? value.message : "Unable to complete this action."); }
+    finally { setBusy(false); }
+  };
+  const dateTime = (value: string) => new Intl.DateTimeFormat("en-NZ", { dateStyle: "medium", timeStyle: "short", timeZone: "Pacific/Auckland" }).format(new Date(value));
+  return <section className="admin-household-controls" aria-label={`Contact and invitations for ${household.displayName}`}>
+    <h3>Household contact & invitations</h3>
+    <p>These settings apply to everyone in {household.displayName}.</p>
+    <form className="admin-control-form" onSubmit={(event) => { event.preventDefault(); void run(async () => {
+      await request(`/households/${household.id}`, { method: "PATCH", body: JSON.stringify({ primaryEmail: email }) });
+      setMessage("Email updated. Existing invitation links are unchanged."); await refresh();
+    }); }}>
+      <label>Contact email<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+      <button disabled={busy || email.trim().toLowerCase() === household.primaryEmail.toLowerCase()}>Save email</button>
+    </form>
+    <p>Changing the email does not revoke existing links. If a link was sent to the wrong address, revoke it and send a new one.</p>
+    <h4>Invitation links</h4>
+    {household.invitations.length ? <ul className="admin-invitation-list">{household.invitations.map((item) => {
+      const state = item.revokedAt ? "Revoked" : new Date(item.expiresAt).getTime() <= Date.now() ? "Expired" : "Active";
+      return <li key={item.id}><div><strong>{state}</strong> · expires {dateTime(item.expiresAt)} NZ time<br /><small>Created {dateTime(item.createdAt)}{item.lastUsedAt ? ` · Last used ${dateTime(item.lastUsedAt)}` : " · Not yet used"}</small></div>
+        {state === "Active" && <button className="admin-danger" disabled={busy} onClick={() => {
+          if (!window.confirm("Revoke this invitation? Anyone using this link or its session will lose access.")) return;
+          void run(async () => { await request(`/invitations?id=${encodeURIComponent(item.id)}`, { method: "DELETE" }); setMessage("Invitation revoked."); await refresh(); });
+        }}>Revoke</button>}</li>;
+    })}</ul> : <p>No invitation links yet.</p>}
+    <form className="admin-control-form" onSubmit={(event) => { event.preventDefault(); void run(async () => {
+      const result = await request<{ url: string }>("/invitations", { method: "POST", body: JSON.stringify({ householdId: household.id, expiresOn }) });
+      setInvite({ householdId: household.id, url: result.url }); setMessage("New invitation created. Existing links remain active until revoked or expired."); window.scrollTo({ top: 0, behavior: "smooth" }); await refresh();
+    }); }}>
+      <label>New link expiry date<input type="date" required value={expiresOn} onChange={(event) => setExpiresOn(event.target.value)} /></label>
+      <button disabled={busy || !!invite}>Generate new link</button>
+    </form>
+    <p>Links expire at 11:59 pm New Zealand time. Generate a link, then send it yourself.</p>
+
+    {message && <p role="status">{message}</p>}{error && <p className="admin-error" role="alert">{error}</p>}
+  </section>;
+}
+
 function RsvpRow({
   household,
   guest,
   open,
   onToggle,
   onMemberAdded,
+  invite, setInvite,
 }: {
   household: AdminHousehold;
   guest: AdminHousehold["guests"][number];
   open: boolean;
   onToggle: () => void;
   onMemberAdded: () => Promise<unknown>;
+  invite: { householdId: string; url: string } | null;
+  setInvite: (value: { householdId: string; url: string } | null) => void;
 }) {
   const [attendance, setAttendance] = useState(guest.ceremonyStatus ?? guest.receptionStatus ?? "pending");
   const [comments, setComments] = useState(household.additionalComments);
@@ -171,6 +225,7 @@ function RsvpRow({
               </div>
               <button className="admin-manage-button" onClick={(event) => { event.stopPropagation(); setManageOpen(!manageOpen); }}>{manageOpen ? "Hide manage form" : "Manage RSVP"}</button>
             </div>
+            <HouseholdControls household={household} refresh={onMemberAdded} invite={invite} setInvite={setInvite} />
           </td>
         </tr>
       )}
@@ -231,7 +286,7 @@ function Dashboard() {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [sort, setSort] = useState<{ key: "guest" | "household" | "response" | "updated"; direction: "asc" | "desc" }>({ key: "guest", direction: "asc" });
   const [notice, setNotice] = useState<string | null>(null);
-  const [inviteUrl, setInviteUrl] = useState<string | null>(null);
+  const [invite, setInvite] = useState<{ householdId: string; url: string } | null>(null);
   const households = useQuery({
     queryKey: ["households"],
     queryFn: () =>
@@ -375,30 +430,13 @@ function Dashboard() {
           {notice}
         </p>
       )}
-      {inviteUrl && (
-        <section className="admin-secret">
-          <strong>Copy this invitation URL now.</strong>
-          <p>It will not be shown again after you close this message.</p>
-          <div>
-            <input readOnly value={inviteUrl} aria-label="New invitation URL" />
-            <button
-              onClick={() =>
-                navigator.clipboard
-                  .writeText(inviteUrl)
-                  .then(() => setNotice("Invitation URL copied."))
-              }
-            >
-              Copy
-            </button>
-            <button
-              className="admin-secondary"
-              onClick={() => setInviteUrl(null)}
-            >
-              Close
-            </button>
-          </div>
-        </section>
-      )}
+      {invite && <section className="admin-secret" aria-label="New invitation link">
+        <strong>Copy the new invitation link for {households.data?.find((item) => item.id === invite.householdId)?.displayName ?? "this household"}.</strong>
+        <p>It cannot be shown again after you close it. Send it yourself to the corrected email address.</p>
+        <div><input readOnly value={invite.url} aria-label="New invitation URL" onFocus={(event) => event.currentTarget.select()} />
+          <button onClick={() => { void navigator.clipboard.writeText(invite.url).then(() => setNotice("Invitation link copied."), () => setNotice("Could not copy the link. Select it and copy it manually.")); }}>Copy link</button>
+          <button className="admin-secondary" onClick={() => setInvite(null)}>Close</button></div>
+      </section>}
       {view === "add" ? (
         <>
           <section className="admin-create">
@@ -535,7 +573,7 @@ function Dashboard() {
                 </thead>
                 <tbody>
 									{guests.map(({ household, guest }) => (
-										<RsvpRow key={guest.id} household={household} guest={guest} open={expanded === guest.id} onToggle={() => setExpanded(expanded === guest.id ? null : guest.id)} onMemberAdded={refresh} />
+										<RsvpRow key={guest.id} household={household} guest={guest} open={expanded === guest.id} onToggle={() => setExpanded(expanded === guest.id ? null : guest.id)} onMemberAdded={refresh} invite={invite} setInvite={setInvite} />
 									))}
 									{/* rows are rendered by RsvpRow */}
 									{/*
