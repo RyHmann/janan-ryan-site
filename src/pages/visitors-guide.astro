@@ -59,7 +59,7 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
                   <h3>{favourite.name}</h3>
                   <>
                     <p class="eyebrow">
-                      {favourite.category} <i>•</i> {favourite.area}
+                      {favourite.categoryLabel ?? favourite.category} <i>•</i> {favourite.area}
                     </p>
                     <p>{favourite.description}</p>
                   </>

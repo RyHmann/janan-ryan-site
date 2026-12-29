@@ -35,6 +35,7 @@ const visitorsGuide = defineCollection({
     favourites: z.array(z.object({
       name: z.string(),
       category: z.string(),
+      categoryLabel: z.string().optional(),
       area: z.string(),
       badge: z.string().optional(),
       description: z.string(),

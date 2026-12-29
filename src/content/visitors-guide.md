@@ -2,8 +2,7 @@
 favourites:
   - name: Sketchbook Cafe
     category: Coffee
-    area: Wellington
-    badge: Award Winning Coffee
+    area: Taranaki Street
     description: A specialty coffee spot on Taranaki Street and Janan’s absolute favourite. Run by a couple of award-winning baristas who are always creating exciting, seasonal coffee-based beverages.
     image: https://wellingtonnz.bynder.com/transform/c3c2e06a-daca-4c6e-80e0-97d6978980d8/Sketchbook-2025-24?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
     imageAlt: Baristas preparing coffee at Sketchbook Coffee in Wellington
@@ -44,12 +43,13 @@ favourites:
     description: A busy Willis Street brunch favourite with strong coffee, cabinet food, a solid brunch menu, baking and all-day café classics. Perfect if you’re jetlagged and up early; they don’t take bookings, so be ready to queue.
     image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
     imageAlt: Coffee and brunch in a bright café
-  - name: Glou Glou
+  - name: Loretta
     category: Coffee
-    area: Allen Street
-    description: A sleek espresso and wine bar on Allen Street with some of the tastiest pastries. From Wednesday to Saturday, it also opens late as a relaxed wine bar, making it an easy day-to-night option.
-    image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=85"
-    imageAlt: Espresso served at a modern café counter
+    categoryLabel: Brunch
+    area: Cuba Street
+    description: "A Wellington favourite known for its seasonal, Mediterranean-inspired food and relaxed atmosphere. It's also the regular haunt of Janan's monthly 'Lady Brunch' club, where the cold brew with sweet cream flows and there's never just one order of the chicken sandwich."
+    image: https://wellingtonnz.bynder.com/transform/d6aa4b58-f876-4b33-a20b-3e8e6a082a42/Loretta-2025-09?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
+    imageAlt: A chef putting a pizza into the wood-fired oven at Loretta
   - name: Three Sisters
     category: Drinks
     area: Wellington
