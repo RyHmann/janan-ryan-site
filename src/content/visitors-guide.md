@@ -14,15 +14,16 @@ favourites:
     imageAlt: Double Vision Brewery in Wellington
   - name: Kazu Izakaya
     category: Food & drink
-    area: Te Aro
-    badge: Must book
-    description: One of Janan and Ryan's favourite impromptu date night spots. She loves it because it reminds her of Tokyo. He loves it because it's small, cozy, charming, and has good food.
-    image: https://neatplaces.co.nz/cdn-cgi/image/format=auto,fit=cover,height=425,width=650//media/uploads/places/place/kazu_yakitori__sake_bar/Kazu-Yakitori-dining-room.jpg
-    imageAlt: Interior photo of Kazu Izakaya Bar
+    categoryLabel: Yakitori bar
+    area: Courtenay Place
+    description: One of Janan and Ryan's favourite impromptu date night spots. She loves it because it reminds her of Tokyo. He loves it because it's small, cozy, charming, and serves up great yakitori and sake.
+    image: https://fpcnz.co.nz/cms/wp-content/themes/the-thor-child/asets/img/kazu-yakitori/yaki-hero-bg.jpg
+    imageAlt: Inside Kazu Yakitori & Sake Bar
   - name: KC Cafe
     category: Food & drink
+    categoryLabel: Chinese diner
     area: Courtenay Place
-    description: "A Wellington classic on Courtenay Place: fast, generous Chinese comfort food with a huge menu, late hours and a loyal local following. This is Janan and Ryan’s go-to for a sneaky takeaway. If you need help choosing, check out the independent KC Review Instagram account, which is documenting the menu one dish at a time."
+    description: "A bustling Courtenay Place Chinese eatery with generous servings, late hours and a loyal local following. This is the couple's go-to for a tasty takeaway. If you need help choosing, check out @kc_review on Instagram, run by a couple of dudes on a mission to try every item on the huge menu."
     image: https://wellingtonnz.bynder.com/transform/7ff21e65-f75a-4fe2-a813-89c46d9446f3/K-C-Cafe-Takeaway-2026-13?io=transform%3Afill%2Cwidth%3A900%2Cheight%3A560&quality=80
     imageAlt: BBQ pork wonton noodle soup at KC Cafe
   - name: Oikos
@@ -33,10 +34,11 @@ favourites:
     imageAlt: Colourful salad from Oikos Hellenic Cuisine
   - name: Mr Go’s
     category: Food & drink
+    categoryLabel: Asian Fusion
     area: Hannahs Laneway
-    description: Colourful pan-Asian share plates, bao, dumplings and cocktails in Hannahs Laneway. This is also where the bride and her bridesmaids have been meeting up for wedding planning sessions, so it has a bit of pre-wedding lore attached.
-    image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85"
-    imageAlt: Pan-Asian dumplings and share plates
+    description: Pan-Asian fusion tapas and cocktails, with the Hong Kong Cantonese Typhoon Shelter Prawns and Japanese avocado & Nori Salad being the bride's go-to dishes. This venue has played host to the bride’s monthly ‘bridesmaid brunch’ sessions dedicated to wedding planning (and catch-ups, of course), so it has a bit of pre-wedding lore attached.
+    image: https://wellingtonnz.bynder.com/transform/40c0064f-1fff-4ce6-b67e-e278a37c9101/Mr-Go-s-19?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
+    imageAlt: Dishes on a table at Mr Go’s
   - name: Flight Coffee Hangar
     category: Coffee
     area: Dixon Street
