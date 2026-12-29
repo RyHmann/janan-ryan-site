@@ -8,6 +8,7 @@ favourites:
     imageAlt: Baristas preparing coffee at Sketchbook Coffee in Wellington
   - name: Double Vision Brewery
     category: Drinks
+    categoryLabel: Brewery
     area: Miramar
     description: "Inspired by Colorado's breweries, the couple discovered their shared love for this laid-back Miramar spot shortly after meeting! A must-visit for craft beer lovers. You'll also find a selection of DVB beers at the wedding reception, so the uninitiated can discover what all the fuss is about."
     image: https://cdn.shopify.com/s/files/1/0555/3635/3581/files/DVB-4_1-700x394.jpg?v=1746129723
@@ -36,7 +37,7 @@ favourites:
     category: Food & drink
     categoryLabel: Asian Fusion
     area: Hannahs Laneway
-    description: Pan-Asian fusion tapas and cocktails, with the Hong Kong Cantonese Typhoon Shelter Prawns and Japanese avocado & Nori Salad being the bride's go-to dishes. This venue has played host to the bride’s monthly ‘bridesmaid brunch’ sessions dedicated to wedding planning (and catch-ups, of course), so it has a bit of pre-wedding lore attached.
+    description: Pan-Asian fusion tapas and cocktails, with the Cantonese Typhoon Shelter Prawns and Japanese avocado & Nori Salad being the bride's fave dishes. This venue has played host to the bride’s monthly ‘bridesmaid brunch’ sessions dedicated to wedding planning (and catch-ups, of course), so it has a bit of pre-wedding lore attached.
     image: https://wellingtonnz.bynder.com/transform/40c0064f-1fff-4ce6-b67e-e278a37c9101/Mr-Go-s-19?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
     imageAlt: Dishes on a table at Mr Go’s
   - name: Flight Coffee Hangar
@@ -54,21 +55,24 @@ favourites:
     imageAlt: Food at Loretta on Cuba Street
   - name: Three Sisters
     category: Drinks
-    area: Wellington
-    description: This is where we do pub quiz every Tuesday. Great food, great beers and wonderful staff. If you’re in town, put a rival team together and let us know—friendly competition encouraged.
-    image: https://lh3.googleusercontent.com/gps-cs-s/AHRPTWms0SFxlGltfXtvasb-KVOwH4ArV-rSRwasmuO_oAUkoFs6D_cab0XaXHRtUGTSpfXKBBZWTougC2FK6SHlS3kYE1K0ZdoH1om-Z5YD3y0PFFy1gbIH2UdfBFfP5vwJCHFwN2xp8GHyicHg=s680-w680-h510
-    imageAlt: Three Sisters pub in Wellington
+    categoryLabel: Brewery
+    area: Blair Street
+    description: "You'll find us here every Tuesday for quiz night (and you'll also see the MC presiding over our wedding reception!). Great food, excellent beer and wonderful staff. If you're in town and fancy putting together a rival team, let us know – friendly competition is very much encouraged (although we can't promise we won't heckle you)."
+    image: https://base44.app/api/apps/6ab441886f11963c2b517039/files/mp/public/6ab441886f11963c2b517039/ef900bd6e_wellington-function-space.jpg
+    imageAlt: Three Sisters Brewery’s Wellington venue
   - name: Mean Doses
     category: Drinks
+    categoryLabel: Bar
     area: Tory Street
-    description: "A first-floor Tory Street taproom with local craft beer, arcade games, pinball, pool and shuffleboard. Good for a relaxed group drink where there’s something to do besides just standing around with a pint. Janan has (to date) had two birthday parties and one citizenship celebration here."
-    image: https://images.squarespace-cdn.com/content/v1/64bf4839e1c44a61f84c1256/2045e848-34f6-4739-8269-03af1cd88ac0/20230630%2BMeanDoses-SoftLaunch%2B9266.jpeg
-    imageAlt: Inside the Mean Doses taproom on Tory Street
+    description: A first-floor Tory Street taproom with local craft beer and a room full of arcade games and a shuffleboard. Janan has (to date) had two birthday parties and one citizenship celebration here.
+    image: https://wellingtonnz.bynder.com/transform/68f5ed8b-6205-42a8-865e-e1e1c0f5e5f4/Mean-Doses-Taproom-2023-21?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
+    imageAlt: A bartender at the Mean Doses taproom
   - name: Minibar
     category: Drinks
-    area: Wellington
-    description: Loud, tiny, friendly and fun. Ryan loves their spicy margaritas; ask for Phill’s homemade pickle juice.
-    image: https://snappyhour.co.nz/img/locations/large/minibar_1.jpg
+    categoryLabel: Rock Bar
+    area: Courtenay Place
+    description: Loud, tiny, friendly and fun. Ryan loves their music and spicy margaritas; ask for Phill’s homemade pickle juice.
+    image: /images/visitors/minibar.jpg
     imageAlt: The bar at Minibar on Courtenay Place
   - name: Ortega Fish Shack
     category: MICHELIN-recognised
