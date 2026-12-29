@@ -48,8 +48,8 @@ favourites:
     categoryLabel: Brunch
     area: Cuba Street
     description: "A Wellington favourite known for its seasonal, Mediterranean-inspired food and relaxed atmosphere. It's also the regular haunt of Janan's monthly 'Lady Brunch' club, where the cold brew with sweet cream flows and there's never just one order of the chicken sandwich."
-    image: https://wellingtonnz.bynder.com/transform/d6aa4b58-f876-4b33-a20b-3e8e6a082a42/Loretta-2025-09?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
-    imageAlt: A chef putting a pizza into the wood-fired oven at Loretta
+    image: https://cdn.prod.website-files.com/6af646f45e3d9c9f7708d8d1/6afdfa61d298741ea28af284_Green%20Bean%20Feta%20celery%20quinoa%20Julie%20Clark.webp
+    imageAlt: Food at Loretta on Cuba Street
   - name: Three Sisters
     category: Drinks
     area: Wellington
