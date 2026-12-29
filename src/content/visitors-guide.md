@@ -8,8 +8,8 @@ favourites:
     imageAlt: Baristas preparing coffee at Sketchbook Coffee in Wellington
   - name: Double Vision Brewery
     category: Drinks
-    area: Miramar & Island Bay
-    description: Inspired by Colorado breweries, this Miramar bar is a good pick for craft beer lovers.
+    area: Miramar
+    description: "Inspired by Colorado's breweries, the couple discovered their shared love for this laid-back Miramar spot shortly after meeting! A must-visit for craft beer lovers. You'll also find a selection of DVB beers at the wedding reception, so the uninitiated can discover what all the fuss is about."
     image: https://cdn.shopify.com/s/files/1/0555/3635/3581/files/DVB-4_1-700x394.jpg?v=1746129723
     imageAlt: Double Vision Brewery in Wellington
   - name: Kazu Izakaya
@@ -37,12 +37,12 @@ favourites:
     description: Colourful pan-Asian share plates, bao, dumplings and cocktails in Hannahs Laneway. This is also where the bride and her bridesmaids have been meeting up for wedding planning sessions, so it has a bit of pre-wedding lore attached.
     image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=900&q=85"
     imageAlt: Pan-Asian dumplings and share plates
-  - name: Neo Cafe
+  - name: Flight Coffee Hangar
     category: Coffee
-    area: Willis Street
-    description: A busy Willis Street brunch favourite with strong coffee, cabinet food, a solid brunch menu, baking and all-day café classics. Perfect if you’re jetlagged and up early; they don’t take bookings, so be ready to queue.
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
-    imageAlt: Coffee and brunch in a bright café
+    area: Dixon Street
+    description: "A must-visit for coffee lovers, serving excellent specialty coffee alongside tasty brunch dishes like Strawberry Cheesecake Waffles. Flight Coffee is Ryan's favourite brand, so don't forget to pick up a bag of beans to take home."
+    image: https://images.squarespace-cdn.com/content/v1/5acc2ddd5ffd203815e6fdb1/ed64486f-b764-4a80-8af3-9db1ce9711db/Flight%2BCoffee%2BHangar%2B_%2BHI%2BRES%2B_%2BMAY25-74.jpg
+    imageAlt: Baristas and customers inside Flight Coffee Hangar
   - name: Loretta
     category: Coffee
     categoryLabel: Brunch
