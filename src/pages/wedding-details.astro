@@ -411,7 +411,7 @@ const { date, ceremony, reception, timeline } = content.data;
   .dress-code {
     max-width: 560px;
     margin: 92px auto 0;
-    padding: 30px 34px;
+    padding: 34px;
     background: #faf7eb;
     border: 1px solid #d9ceaa;
     border-radius: 8px;
@@ -419,13 +419,16 @@ const { date, ceremony, reception, timeline } = content.data;
     box-shadow: 0 20px 40px #0f5f4c0d;
   }
   .dress-code h2 {
-    margin: 0 0 26px;
-    font-size: 2.35rem;
+    margin: 0 0 28px;
+    font-size: clamp(1.9rem, 5vw, 2.35rem);
     font-weight: 500;
-    line-height: 1;
+    line-height: 1.1;
+    text-align: center;
   }
   .dress-code section + section {
     margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #d9ceaa;
   }
   .dress-code h3 {
     margin: 0 0 8px;
@@ -433,11 +436,15 @@ const { date, ceremony, reception, timeline } = content.data;
     font-weight: 500;
   }
   .dress-code section p {
-    max-width: 440px;
-    margin: 0 auto;
+    margin: 0;
     color: var(--muted);
     font-size: 0.95rem;
     line-height: 1.55;
+  }
+  @media (max-width: 430px) {
+    .dress-code {
+      padding: 28px 24px;
+    }
   }
   .hero .date-prefix {
     margin: 24px 0 4px;
