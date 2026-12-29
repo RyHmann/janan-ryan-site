@@ -76,23 +76,25 @@ favourites:
     imageAlt: The bar at Minibar on Courtenay Place
   - name: Ortega Fish Shack
     category: MICHELIN-recognised
-    area: Wellington
-    badge: Michelin Star
-    description: A Wellington institution for seafood, excellent service and a lively-but-polished dinner. Recently awarded one Michelin Star, it’s a strong option if you want something special without it feeling stiff.
+    categoryLabel: Seafood
+    area: Majoribanks Street
+    description: A Wellington institution for seafood and excellent service with both polish and personality. It was recently awarded with a well-deserved Michelin Star. This eatery has been flawless when it comes to both date nights and family dinners. Booking essential.
     image: https://www.ortega.co.nz/uploads/1/0/4/1/104146336/ortega-72_orig.jpg
-    imageAlt: Interior of Ortega Fish Shack
+    imageAlt: A seafood dish at Ortega Fish Shack
   - name: Koji
     category: MICHELIN-recognised
-    area: Wellington
-    description: "This is where we had our second date—technically meant to be our first, but we got impatient and met a day early. Go for the “Just feed me” nine-course menu: filling, delicious and usually under NZ$100 per person."
+    categoryLabel: Asian Fusion
+    area: Majoribanks Street
+    description: "This is where we had our second date - technically meant to be our first, but we got impatient and met a day early. Think modern Asian fusion done exceptionally well. Go for the “Just feed me” option; a filling, delicious nine-course menu that comes in at under NZ$100 per person. Great value for the experience."
     image: https://kojirestaurant.co.nz/wp-content/uploads/2022/02/koji-gallery-2022-3-1.jpg
-    imageAlt: Interior of Koji restaurant
-  - name: Graze
+    imageAlt: A fish dish at Koji restaurant
+  - name: Graze Wine Bar
     category: MICHELIN-recognised
-    area: Wellington
-    description: A thoughtful, fish-forward restaurant with a seasonal approach and a focus on local ingredients.
-    image: "https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=85"
-    imageAlt: Seasonal fish dish with fresh vegetables
+    categoryLabel: Wine bar
+    area: Kelburn Village
+    description: A smaller, thoughtful fish-forward restaurant with a seasonal approach and a focus on local ingredients. Good if you want something creative, interesting and a bit more intimate. We recommend taking a seat at the bar and enjoying the open kitchen.
+    image: https://wellingtonnz.bynder.com/transform/70c7c2af-6319-47fc-bc39-65cade3faf9b/Graze-Wine-Bar-29?io=transform%3Afill%2Cwidth%3A900%2Cheight%3A560&quality=80
+    imageAlt: Diners enjoying a meal at Graze Wine Bar
   - name: Te Papa Tongarewa
     category: Things to do
     area: Waterfront
