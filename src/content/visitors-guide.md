@@ -4,9 +4,9 @@ favourites:
     category: Coffee
     area: Wellington
     badge: Award Winning Coffee
-    description: A specialty coffee spot on Taranaki Street and an absolute favourite. The award-winning Japanese couple who run it are always coming up with exciting, seasonal coffee-based beverages.
-    image: https://lh3.googleusercontent.com/gps-cs-s/AHRPTWms_m0z1J6pm9UZsgPx9H10CbosST_rQTzTXJi3kcW5JiRez82ZZ1PJtZ8VNulSvy1EwUO5h8ztVheBVC9aRWuvIOnjAtwvAaWCywUHljMdF4DyTX9RiSekClkD3OU6JaefbmNj6dV21gCp=s680-w680-h510
-    imageAlt: Sketchbook Cafe in Wellington
+    description: A specialty coffee spot on Taranaki Street and Janan’s absolute favourite. Run by a couple of award-winning baristas who are always creating exciting, seasonal coffee-based beverages.
+    image: https://wellingtonnz.bynder.com/transform/c3c2e06a-daca-4c6e-80e0-97d6978980d8/Sketchbook-2025-24?io=transform%3Afill%2Cwidth%3A576%2Cheight%3A356&quality=80
+    imageAlt: Baristas preparing coffee at Sketchbook Coffee in Wellington
   - name: Double Vision Brewery
     category: Drinks
     area: Miramar & Island Bay

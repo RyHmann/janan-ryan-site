@@ -39,7 +39,7 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
       {
         categoryGroups.map((group) => (
           <section class="category-section" aria-labelledby={`category-${group.category}`}>
-            <h2 id={`category-${group.category}`} class="category-heading">{group.category}</h2>
+            <h2 id={`category-${group.category}`} class="category-heading">{group.category === 'Coffee' ? 'Coffee & brunch' : group.category}</h2>
             <div class="favourite-grid">
               {group.items.map((favourite, index) => (
                 <article
