@@ -4,7 +4,7 @@ ceremony:
   name: Old St Paul’s
   address: 34 Mulgrave Street, Pipitea, Wellington 6011
   arrivalNote: Arrive by 1:00 PM
-  description: The ceremony will begin promptly at 1:30 PM in this stunning timber Gothic Revival church.
+  description: The ceremony will begin promptly at 1:20 PM in this stunning timber Gothic Revival church.
   directionsUrl: https://maps.app.goo.gl/BJMRQHSxwZ5Qu6Xi9
 reception:
   name: The Boatshed
@@ -16,7 +16,7 @@ timeline:
   - time: 1:00 PM
     title: Guest Arrival
     detail: Old St Paul's
-  - time: 1:30 PM
+  - time: 1:20 PM
     title: Ceremony
     detail: We say “I do.”
     featured: true
