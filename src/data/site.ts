@@ -1,6 +1,6 @@
 export const navLinks = [
 	{ href: '/', label: 'Home' },
-	{ href: '/wedding-details', label: 'Wedding Details' },
+	{ href: '/wedding-details', label: 'Wedding Day' },
 	{ href: '/travel', label: 'Travel' },
 	{ href: '/visitors-guide', label: 'Visitors Guide' },
 	{ href: '/registry', label: 'Registry' },
@@ -20,7 +20,7 @@ export const quickLinks = [
 	},
 	{
 		href: '/wedding-details',
-		label: 'Wedding Details',
+		label: 'Wedding Day',
 		description: 'Ceremony timing, venue notes, and the key details guests will need.',
 	},
 	{ href: '/rsvp', label: 'RSVP', description: 'Your personal invitation link is ready when you are.' },

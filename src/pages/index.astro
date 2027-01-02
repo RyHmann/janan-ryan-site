@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import TimelineEmblem from '../components/TimelineEmblem.astro';
 import { getCollection } from 'astro:content';
 import jananRyan from '../assets/images/wedding/janan_ryan.jpg';
 import { acceptGuestInvitation } from '../lib/rsvp/server/guest-access';
@@ -13,7 +14,10 @@ if (guestAccess) return guestAccess;
 
 const [weddingDetails] = await getCollection('weddingDetails');
 if (!weddingDetails) throw new Error('Wedding details content entry is missing.');
-const { date } = weddingDetails.data;
+const { date, ceremony, reception, timeline } = weddingDetails.data;
+const dayOverview = timeline.filter(({ title }) =>
+  ['Guest Arrival', 'Ceremony', 'Reception'].includes(title),
+);
 
 const access = Astro.url.searchParams.get('access');
 const accessMessage = access === 'invalid'
@@ -31,19 +35,216 @@ const images = {
 {accessMessage && <p class="access-message" role="status">{accessMessage}</p>}
 <section class="hero"><img src={images.hero} alt="Wellington Cable Car" /><div class="hero-overlay"><h1>Janan <span>&</span> Ryan</h1><p class="hero-date">{date}</p><p class="hero-location">Wellington, New Zealand</p></div></section>
 <section class="intro"><h2>Your guide to our wedding</h2><p>Here you’ll find everything you need for the wedding day, alongside travel advice, accommodation offers and our personal recommendations for exploring Wellington.</p><div class="botanical-divider" aria-hidden="true"><i></i><span></span><i></i></div></section>
-<section class="split"><div><p class="kicker">The weekend</p><h2>We can’t wait to celebrate with you</h2><p>We’re delighted that so many of you are making the trip to Wellington. We know some of you are travelling a very long way, and it means a great deal to us that you’ll be here.</p><a href={`${base}wedding-details`}>Explore the details <span>→</span></a></div><img src={images.weekend.src} alt="Janan and Ryan" /></section>
-<section class="links" aria-label="Explore the wedding site"><a href={`${base}wedding-details`}><span>01</span><h3>Wedding details</h3><p>Times, places, and the essentials for the day.</p></a><a href={`${base}travel`}><span>02</span><h3>Travel</h3><p>Visas, arrival planning, and a place to stay.</p></a><a href={`${base}visitors-guide`}><span>03</span><h3>Visitors guide</h3><p>Our favourite ways to eat, drink, and explore.</p></a><a href={`${base}rsvp`}><span>04</span><h3>RSVP</h3><p>Your personal invitation link is ready when you are.</p></a></section>
+<section class="split" aria-labelledby="day-overview-heading">
+  <div class="programme">
+    <h2 id="day-overview-heading">The wedding day <span>at a glance</span></h2>
+    <ol class="day-overview">
+      {dayOverview.map((item) => (
+        <li>
+          <span class="event-emblem" aria-hidden="true">
+            <TimelineEmblem event={item.title} />
+          </span>
+          <span class="event-time">{item.time}</span>
+          <div class="event-details">
+            <h3>{item.title}</h3>
+            <p>{item.title === 'Reception' ? `${reception.name}, Wellington Waterfront` : ceremony.name}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <a href={`${base}wedding-details#timeline-heading`}>
+      View the wedding day itinerary <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <img src={images.weekend.src} alt="Janan and Ryan" />
+</section>
+<section class="links" aria-label="Explore the wedding site">
+  <a href={`${base}wedding-details`}>
+    <h3>Wedding day</h3>
+    <p>Times, places, and the essentials for the day.</p>
+  </a>
+  <a href={`${base}travel`}>
+    <h3>Travel</h3>
+    <p>Visas, arrival planning, and a place to stay.</p>
+  </a>
+  <a href={`${base}visitors-guide`}>
+    <h3>Visitors guide</h3>
+    <p>Our favourite ways to eat, drink, and explore.</p>
+  </a>
+  <a href={`${base}registry`}>
+    <h3>Registry</h3>
+    <p>A note about gifts and our honeymoon fund.</p>
+  </a>
+</section>
 </Layout>
 <style>
   .access-message{width:min(760px,calc(100% - 40px));margin:24px auto 0;text-align:center;color:var(--muted);line-height:1.6}
-.hero,.intro,.split,.links{width:min(1100px,calc(100% - 40px));margin-inline:auto}.hero{height:min(62vw,650px);min-height:420px;margin-top:38px;position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:5px}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#10221dbf)}.hero img{width:100%;height:100%;object-fit:cover}.hero-overlay{position:absolute;z-index:1;left:8%;bottom:9%;color:#fff}.hero h1{font:var(--font-page-heading);font-size:clamp(3.5rem,9vw,7rem);font-synthesis:none;margin:0}.hero p,.kicker{font-family:var(--font-label);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.intro{text-align:center;max-width:760px;padding:110px 0 90px}.kicker{color:#a47e4f;margin:0 0 18px}.intro h2,.split h2{font:400 clamp(2.35rem,4vw,3.5rem)/1.12 var(--font-headline);font-synthesis:none;color:var(--green);margin:0}.intro>p:not(.kicker){color:var(--muted);line-height:1.7;font-size:1.1rem;margin:28px auto 0;max-width:650px}.divider{color:#b5996d;margin-top:45px;display:flex;gap:20px;align-items:center}.divider:before,.divider:after{content:"";height:1px;background:var(--gold);flex:1}.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,9vw,130px);align-items:center}.split p:not(.kicker){line-height:1.7;color:var(--muted);max-width:440px}.split a{display:inline-block;margin-top:24px;color:var(--green);font-family:var(--font-label);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}.split a span{font-size:1.2rem;margin-left:8px}.split img{width:100%;height:480px;object-fit:cover;border:1px solid var(--gold);padding:5px}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gold);margin-top:120px}.links a{background:var(--paper);padding:36px;transition:.2s}.links a:hover{background:var(--peach)}.links span{font-family:var(--font-label);font-size:.75rem;color:#a47e4f}.links h3{font:400 1.8rem var(--font-headline);color:var(--green);margin:25px 0 10px}.links p{margin:0;color:var(--muted);line-height:1.5}@media(max-width:700px){.hero{height:95vw;min-height:0;margin-top:20px}.intro{padding:70px 0}.split{grid-template-columns:1fr}.split img{height:380px}.links{grid-template-columns:1fr;margin-top:70px}.links a{padding:26px}}
+.hero,.intro,.split,.links{width:min(1100px,calc(100% - 40px));margin-inline:auto}.hero{height:min(62vw,650px);min-height:420px;margin-top:38px;position:relative;overflow:hidden;border:1px solid var(--gold);border-radius:5px}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#10221dbf)}.hero img{width:100%;height:100%;object-fit:cover}.hero-overlay{position:absolute;z-index:1;left:8%;bottom:9%;color:#fff}.hero h1{font:var(--font-page-heading);font-size:clamp(3.5rem,9vw,7rem);font-synthesis:none;margin:0}.hero p,.kicker{font-family:var(--font-label);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.intro{text-align:center;max-width:760px;padding:110px 0 90px}.kicker{color:#a47e4f;margin:0 0 18px}.intro h2{font:400 clamp(2.35rem,4vw,3.5rem)/1.12 var(--font-headline);font-synthesis:none;color:var(--green);margin:0}.intro>p:not(.kicker){color:var(--muted);line-height:1.7;font-size:1.1rem;margin:28px auto 0;max-width:650px}.divider{color:#b5996d;margin-top:45px;display:flex;gap:20px;align-items:center}.divider:before,.divider:after{content:"";height:1px;background:var(--gold);flex:1}.links{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gold);margin-top:120px}.links a{background:var(--paper);padding:36px;transition:.2s}.links a:hover{background:var(--peach)}.links h3{font:400 1.8rem var(--font-headline);color:var(--green);margin:0 0 10px}.links p{margin:0;color:var(--muted);line-height:1.5}@media(max-width:700px){.hero{height:95vw;min-height:0;margin-top:20px}.intro{padding:70px 0}.links{grid-template-columns:1fr;margin-top:70px}.links a{padding:26px}}
 </style>
 <style>
   .hero-overlay{left:5%;right:8%}
   .hero .hero-date{font-size:clamp(.85rem,1.5vw,1.1rem);font-weight:500;margin:18px 0 8px}
   .hero .hero-location{margin:0}
-  .split img{height:auto;aspect-ratio:3 / 4}
-  @media(max-width:700px){.split img{height:auto}}
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .split img {
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+    padding: 5px;
+  }
+  .programme {
+    text-align: center;
+    color: var(--green);
+    font-synthesis: none;
+  }
+  .programme h2 {
+    margin: 0;
+    font: 400 clamp(2.5rem, 5vw, 4.1rem)/1.08 var(--font-headline);
+  }
+  .programme h2 span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin-top: 0.25em;
+    font-size: 0.61em;
+    color: var(--rose);
+  }
+  .programme h2 span::before,
+  .programme h2 span::after {
+    content: "";
+    width: 16%;
+    height: 4px;
+    border-block: 1px solid #b5996d;
+  }
+  .day-overview {
+    --emblem: clamp(4.25rem, 7vw, 5.5rem);
+    --row-gap: clamp(24px, 2.7vw, 36px);
+    margin: clamp(32px, 3.3vw, 46px) 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .day-overview li {
+    display: grid;
+    grid-template-areas: "time emblem details";
+    grid-template-columns: 28% var(--emblem) minmax(0, 1fr);
+    column-gap: clamp(14px, 2vw, 28px);
+    align-items: center;
+  }
+  .day-overview li + li {
+    margin-top: var(--row-gap);
+  }
+  .event-emblem {
+    grid-area: emblem;
+    position: relative;
+    display: grid;
+    align-items: center;
+    align-self: stretch;
+  }
+  .day-overview li + li .event-emblem::before,
+  .day-overview li:not(:last-child) .event-emblem::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    background: #b5996d;
+    transform: translateX(-50%);
+  }
+  .day-overview li + li .event-emblem::before {
+    top: calc(-1 * var(--row-gap));
+    bottom: calc(50% + var(--emblem) / 2 - 1px);
+  }
+  .day-overview li:not(:last-child) .event-emblem::after {
+    top: calc(50% + var(--emblem) / 2 - 1px);
+    bottom: 0;
+  }
+  .event-time {
+    grid-area: time;
+    text-align: right;
+    font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--font-headline);
+    color: #5c1127;
+    -webkit-text-stroke: 0.015em currentColor;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .event-details {
+    grid-area: details;
+  }
+  .event-details h3 {
+    margin: 0;
+    font: 400 clamp(1.65rem, 2.65vw, 2.2rem)/1.1 var(--font-headline);
+  }
+  .event-details p {
+    margin: 6px 0 0;
+    font: 400 1.05rem/1.35 var(--font-body);
+    color: var(--muted);
+    text-wrap: balance;
+  }
+  .programme a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: var(--green);
+    font: 500 0.82rem/1.4 var(--font-label);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid #b5996d;
+    text-wrap: balance;
+  }
+  .programme a span {
+    font-size: 1.3rem;
+  }
+  .programme a:hover,
+  .programme a:focus-visible {
+    color: var(--rose);
+    border-color: currentColor;
+  }
+  @media (max-width: 960px) {
+    .day-overview li {
+      grid-template-columns: var(--emblem) minmax(0, 1fr);
+      grid-template-areas:
+        "emblem time"
+        "emblem details";
+      row-gap: 10px;
+    }
+    .event-time {
+      text-align: left;
+      align-self: end;
+    }
+    .event-details {
+      align-self: start;
+    }
+  }
+  @media (max-width: 700px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 480px;
+    }
+    .day-overview {
+      max-width: 360px;
+      margin-inline: auto;
+      --emblem: clamp(3.75rem, 17vw, 4.5rem);
+    }
+    .day-overview li {
+      column-gap: 6%;
+    }
+    .programme h2 {
+      font-size: clamp(2.1rem, 10vw, 3.25rem);
+    }
+    .event-details h3 {
+      font-size: clamp(1.6rem, 7.2vw, 2rem);
+    }
+  }
   .links a,.links a:hover,.links a:focus-visible{text-decoration:none}
   @media (min-width:851px){.links{grid-template-columns:repeat(4,1fr)}}
   @media (min-width:701px) and (max-width:850px){.links{grid-template-columns:repeat(2,1fr)}}

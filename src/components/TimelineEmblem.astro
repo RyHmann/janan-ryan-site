@@ -1,0 +1,58 @@
+---
+interface Props {
+  event: string;
+}
+
+const { event } = Astro.props;
+---
+
+<svg
+  width="80"
+  height="80"
+  viewBox="10 10 80 80"
+  aria-hidden="true"
+  fill="none"
+  stroke="#926e35"
+  stroke-width="2"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+>
+  {event === 'Guest Arrival' && (
+    <g>
+      <path d="M50 18V27M47 21H53M41 45 50 26 59 45ZM43 45V54L50 48 57 54V45" />
+      <path d="M26 60 41 50M59 50 74 60M29 59V71H71V59M36 61 50 48 64 61M39 59V71M61 59V71" />
+      <path d="M46 71V64Q46 60 50 58Q54 60 54 64V71M50 59V71M34 62V66M66 62V66M26 71H74M32 75H68" />
+      <path d="M50 34V41M35 45 30 42M65 45 70 42M38 39 35 34M62 39 65 34" />
+    </g>
+  )}
+  {event === 'Ceremony' && (
+    <g>
+      <circle cx="41" cy="55" r="15" />
+      <circle cx="59" cy="55" r="15" />
+      <path d="M29.5 55A11.5 11.5 0 0 0 41 66.5M59 66.5A11.5 11.5 0 0 0 70.5 55" />
+      <path d="M50 38 40 28 44 23H56L60 28ZM40 28H60M46 28 50 23 54 28 50 38Z" stroke-width="1.5" />
+      <path d="M32 28 37 33M28 35 34 37M68 28 63 33M72 35 66 37M50 73V79M43 72 40 76M57 72 60 76" />
+    </g>
+  )}
+  {event === 'Reception' && (
+    <g>
+      {[false, true].map((mirror) => (
+        <g transform={mirror ? 'translate(100 0) scale(-1 1)' : undefined}>
+          <g transform="rotate(19 37 51)">
+            <path d="M29 31H45L44 47Q43 54 37 55Q31 54 30 47ZM37 55V72M29 73 37 71 45 73Z" />
+            <path d="M30 40H44" />
+          </g>
+        </g>
+      ))}
+      <path d="M50 19V27M40 22 44 28M60 22 56 28M46 59 50 54 54 59 50 64Z" />
+    </g>
+  )}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: var(--emblem);
+    height: var(--emblem);
+  }
+</style>
