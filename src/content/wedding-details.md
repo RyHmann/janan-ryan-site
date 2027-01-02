@@ -25,7 +25,7 @@ timeline:
     detail: The Boatshed
   - time: 11:30 PM
     title: Farewell
-    detail: A wonderful evening comes to a close.
+    detail: A wonderful evening comes to a close
 ---
 
 <!-- Edit the event details above. The page layout is kept separate so these edits cannot affect its design. -->
