@@ -18,6 +18,7 @@
 :root {
   color-scheme: light;
   --font-headline: "Poiret One", sans-serif;
+  --font-page-heading: 400 clamp(3rem, 7vw, 5rem)/1.05 var(--font-headline);
   --font-body: "Source Serif 4", serif;
   --font-label: "Montserrat", sans-serif;
   --paper: #f7faf7;

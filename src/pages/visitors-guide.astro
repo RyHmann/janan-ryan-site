@@ -32,9 +32,7 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
     </header>
     <section class="favourites" aria-labelledby="favourites-heading">
       <div class="favourites-intro">
-        <h2 id="favourites-heading">Our Favorites</h2><p>
-          Where to eat, drink, and wander.
-        </p>
+        <h2 id="favourites-heading">Our Favourites</h2>
       </div>
       {
         categoryGroups.map((group) => (
@@ -82,7 +80,7 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
   .hero {
     text-align: center;
     max-width: 680px;
-    margin: 0 auto 104px;
+    margin: 0 auto 72px;
   }
   .hero h1,
   .guide h2,
@@ -91,9 +89,8 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
     color: var(--green);
   }
   .hero h1 {
-    font-size: clamp(3.5rem, 7.3vw, 5.6rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+    font: var(--font-page-heading);
+    font-synthesis: none;
     margin: 0 0 20px;
   }
   .hero > p {
@@ -110,10 +107,11 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
     text-align: center;
     margin-bottom: 55px;
   }
-  .favourites-intro > p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin: 12px 0 0;
+  .favourites-intro h2 {
+    font-size: clamp(2.75rem, 5.6vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0;
   }
   .favourite-grid {
     display: grid;
@@ -130,18 +128,15 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
     position: absolute;
     inset: 0 -80px;
     background: var(--paper-deep);
-    border-radius: 8px;
-    transform: rotate(-1deg);
     z-index: -1;
   }
   .category-section:nth-child(even)::before {
     background: #faf7eb;
-    transform: rotate(1deg);
   }
   .category-heading {
     margin: 0 0 42px;
-    font-size: 2.2rem;
-    font-weight: 500;
+    font-size: clamp(2.25rem, 4.4vw, 3.25rem);
+    font-weight: 400;
     line-height: 1;
     text-align: center;
   }
@@ -187,9 +182,9 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
     text-transform: uppercase;
   }
   .favourite-copy h3 {
-    font-size: 1.8rem;
-    font-weight: 500;
-    line-height: 1.02;
+    font-size: 1.95rem;
+    font-weight: 400;
+    line-height: 1.1;
     margin: 0 0 8px;
   }
   .favourite-copy > p {
@@ -240,10 +235,7 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
       padding: 55px 0 70px;
     }
     .hero {
-      margin-bottom: 64px;
-    }
-    .hero h1 {
-      font-size: 3.7rem;
+      margin-bottom: 48px;
     }
     .hero > p {
       font-size: 1rem;
@@ -270,15 +262,12 @@ const categoryGroups = favourites.reduce<{ category: string; items: typeof favou
       text-align: left;
     }
     .favourite-copy h3 {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
     }
   }
   @media (max-width: 430px) {
     .guide {
       width: min(100% - 32px, 560px);
-    }
-    .hero h1 {
-      font-size: 3.25rem;
     }
     .favourite-card,
     .favourite-card.reverse {

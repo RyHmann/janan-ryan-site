@@ -164,9 +164,8 @@ import DiscountCode from "../components/DiscountCode.astro";
     color: var(--green);
   }
   .hero h1 {
-    font-size: clamp(3.5rem, 7.3vw, 5.6rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
+    font: var(--font-page-heading);
+    font-synthesis: none;
     margin: 0 0 20px;
   }
   .hero > p {
@@ -255,7 +254,7 @@ import DiscountCode from "../components/DiscountCode.astro";
   }
   .guide h2 {
     font-size: clamp(2.2rem, 4.5vw, 3.15rem);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1;
     margin: 0;
   }
@@ -404,9 +403,6 @@ import DiscountCode from "../components/DiscountCode.astro";
     .hero {
       margin-bottom: 64px;
     }
-    .hero h1 {
-      font-size: 3.7rem;
-    }
     .hero > p {
       font-size: 1rem;
     }
@@ -452,9 +448,6 @@ import DiscountCode from "../components/DiscountCode.astro";
   @media (max-width: 430px) {
     .guide {
       width: min(100% - 32px, 560px);
-    }
-    .hero h1 {
-      font-size: 3.25rem;
     }
   }
 </style>
