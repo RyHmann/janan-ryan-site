@@ -3,6 +3,7 @@ export const navLinks = [
 	{ href: '/wedding-details', label: 'Wedding Details' },
 	{ href: '/wellington-guide', label: 'Travel' },
 	{ href: '/visitors-guide', label: 'Visitors Guide' },
+	{ href: '/registry', label: 'Registry' },
 	{ href: '/rsvp', label: 'RSVP' },
 ];
 
