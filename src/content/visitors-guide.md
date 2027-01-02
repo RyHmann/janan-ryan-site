@@ -97,54 +97,65 @@ favourites:
     imageAlt: Diners enjoying a meal at Graze Wine Bar
   - name: Te Papa Tongarewa
     category: Things to do
+    categoryLabel: Museum
     area: Waterfront
     description: New Zealand’s national museum, covering natural history, art, Pacific cultures and Māori taonga. The main museum is free.
     image: "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&fit=crop&w=900&q=85"
     imageAlt: Museum gallery with large-scale exhibits
   - name: Wellington Cable Car & Botanic Garden
     category: Things to do
+    categoryLabel: Cable car & gardens
     area: Kelburn
     description: Catch the cable car for harbour views, then walk down through the Botanic Garden. Janan and Ryan got engaged at the Norwood Rose Garden.
     image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85"
     imageAlt: Green botanical garden overlooking a city
   - name: Zealandia Te Māra a Tāne
     category: Things to do
+    categoryLabel: Wildlife sanctuary
     area: Karori
     description: A predator-fenced ecosanctuary with native birds and bush walks. The guided night tours are especially worth considering.
     image: https://cdn.sanity.io/images/n1o990un/production/cf72d62abf060df3cb6e56abba6758bdfa7a3e9c-1200x900.jpg?auto=format&fit=max&w=1080
     imageAlt: Native bush at Zealandia Te Māra a Tāne
   - name: Mount Victoria Lookout
     category: Things to do
+    categoryLabel: Scenic lookout & walk
     area: Mount Victoria
     description: One of the easiest big-view stops in the city, with a full panorama over the harbour, city, airport and hills. Wear a jacket.
-    image: https://lh3.googleusercontent.com/gps-cs-s/AHRPTWl67pTw2Y7i5vkG6Tqb2y5zRAeJ6PDBSSTDbnKjae4ru4slDPREK9I8Tm0MBcQYbJZKFVLdMp6A92j1VsezTVeJYybmd-KAsG7viszBNuLwF5NODfuVs8G40LRwzmSD33fIT9GZ=s680-w680-h510
-    imageAlt: Wellington harbour viewed from Mount Victoria Lookout
+    # Public-domain photograph by Pseudopanax, via Wikimedia Commons.
+    # https://commons.wikimedia.org/wiki/File:Ultra-wide_view_over_Wellington_City_from_Mount_Victoria_at_night.jpg
+    image: /images/visitors/mount-victoria-lookout.jpg
+    imageAlt: Wellington city and harbour at night viewed from Mount Victoria Lookout
   - name: Cuba Street & Hannahs Laneway
     category: Things to do
+    categoryLabel: Shopping & dining
     area: Te Aro
     description: Go for coffee, food, vintage shopping, bars and people-watching, then let the afternoon happen.
     image: https://image-tc.galaxy.tf/wiwebp-54ziu1t4r53a28umdtt6umtpf/file.webp
     imageAlt: Cuba Street in Wellington
   - name: Martinborough
     category: Further afield
+    categoryLabel: Wine country
     area: Wairarapa
     description: Wine country over the hill, known for Pinot Noir, boutique cellar doors and long vineyard lunches. Consider staying overnight or booking a wine tour.
     image: "https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=85"
     imageAlt: Rows of vines in a sunny vineyard
   - name: Greytown
     category: Further afield
+    categoryLabel: Boutique shopping & dining
     area: Wairarapa
     description: A pretty town of boutiques, cafés, old villas and a gentler pace than the city. Pair it with Martinborough if you have a car.
     image: https://top10.co.nz/media/a3oh1sfi/greytown-village-credit-jet-productions-_18.jpg?width=1200
     imageAlt: Greytown village in the Wairarapa
   - name: Kāpiti Coast
     category: Further afield
+    categoryLabel: Beaches & cafés
     area: Kāpiti
     description: Beaches, cafés and a slower coastal day. The Kāpiti Line makes it one of the easier further-afield options without a car.
     image: https://cdn.sanity.io/images/n1o990un/production/ef3b9339ed9b223648a35886ffcc1dacd67c1d73-2048x1536.jpg?auto=format&fit=max&w=1080
     imageAlt: Waikanae Beach on the Kāpiti Coast
   - name: Paekākāriki Escarpment Track
     category: Further afield
+    categoryLabel: Coastal hike
     area: Kāpiti Coast
     description: A dramatic coastal walk with big views, swing bridges and plenty of stairs. Both ends are near train stations.
     image: https://wellingtonnz.bynder.com/transform/b439e7a4-52ff-4571-8ca6-5d411a94df2c/Escarpment-Track-2025-06?quality=80&io=transform:fit,width:800,height:800
