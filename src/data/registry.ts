@@ -1,5 +1,3 @@
-// Payment details are public page content. Keep placeholders until an appropriate
-// server-side access control is in place for real account information.
 export const honeymoonPlans = '';
 
 export const experiences = [
@@ -9,11 +7,21 @@ export const experiences = [
   { title: 'A Toast to Married Life', description: 'A drink or two along the way', image: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=80', alt: 'Cocktails ready for a toast' },
 ];
 
+// Public labels only. Account information is supplied by the protected registry API.
 export const currencies = [
-  { code: 'GBP', name: 'British Pounds', holder: 'Janan', details: [{ label: 'Account name', value: '' }, { label: 'Sort code', value: '' }, { label: 'Account number', value: '' }] },
-  { code: 'USD', name: 'US Dollars', holder: 'Ryan', details: [{ label: 'Payment method', value: '' }, { label: 'Payment details', value: '' }] },
-  { code: 'NZD', name: 'New Zealand Dollars', holder: 'Our joint account', details: [{ label: 'Account name', value: '' }, { label: 'Account number', value: '' }] },
-];
+  { code: 'GBP', name: 'British Pounds', method: 'Bank transfer', fields: [{ key: 'accountName', label: 'Account name' }, { key: 'sortCode', label: 'Sort code' }, { key: 'accountNumber', label: 'Account number' }] },
+  { code: 'USD', name: 'US Dollars', method: 'Venmo', fields: [{ key: 'username', label: 'Venmo username' }] },
+  { code: 'NZD', name: 'New Zealand Dollars', method: 'Bank transfer', fields: [{ key: 'accountName', label: 'Account name' }, { key: 'accountNumber', label: 'Account number' }] },
+] as const;
+
+export type CurrencyCode = (typeof currencies)[number]['code'];
+
+export interface RegistryPaymentMethod {
+  fields: Record<string, string>;
+  url?: string;
+}
+
+export type RegistryPaymentMethods = Partial<Record<CurrencyCode, RegistryPaymentMethod>>;
 
 // Set both values once a personal registry is ready, not a service homepage.
 export const traditionalRegistry = { enabled: false, url: '' };

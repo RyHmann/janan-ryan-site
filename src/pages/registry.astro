@@ -28,16 +28,39 @@ import { currencies, experiences, honeymoonPlans, traditionalRegistry } from '..
 
     <section class="giving" aria-labelledby="giving-heading">
       <div class="section-heading"><p class="eyebrow">If you wish to contribute</p><h2 id="giving-heading">How to Give</h2><p>With friends and family joining us from different corners of the world, we've provided a few ways to contribute in your local currency, helping to avoid unnecessary international transfer fees.</p></div>
-      <div class="currency-grid">
-        {currencies.map((currency) => <article class="currency"><span class="currency-code">{currency.code}</span><h3>{currency.name}</h3><p class="holder">Account holder: {currency.holder}</p><dl>{currency.details.map((detail) => <div><dt>{detail.label}</dt><dd><span>{detail.value || 'To be confirmed'}</span>{detail.value && <button type="button" class="copy" data-copy={detail.value} aria-label={`Copy ${detail.label} for ${currency.name}`}>Copy</button>}</dd></div>)}<div><dt>Payment reference</dt><dd>Your name(s)</dd></div></dl></article>)}
+      <div class="payment-controls">
+        <button type="button" class="button reveal-payment" id="reveal-payment" aria-controls="currency-grid" aria-expanded="false">View payment details</button>
+        <p class="details-note" id="payment-status" role="status" aria-live="polite"></p>
+        <noscript><p class="details-note">Please enable JavaScript to view payment details.</p></noscript>
       </div>
-      <p class="details-note">Payment details will be shared when available.</p>
+      <div class="currency-grid" id="currency-grid">
+        {currencies.map((currency) => (
+          <article class="currency" data-payment-currency={currency.code}>
+            <span class="currency-code">{currency.code}</span>
+            <h3>{currency.name}</h3>
+            <p class="holder">{currency.method}</p>
+            <dl data-payment-details hidden>
+              {currency.fields.map((field) => (
+                <div>
+                  <dt>{field.label}</dt>
+                  <dd><span data-payment-field={field.key}></span><button type="button" class="copy" data-copy aria-label={`Copy ${field.label} for ${currency.name}`}>Copy</button></dd>
+                </div>
+              ))}
+              <div><dt>Payment reference</dt><dd>Your name(s)</dd></div>
+            </dl>
+            {currency.code === 'USD' && <a class="button" data-payment-link target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>Open Venmo <span aria-hidden="true">↗</span></a>}
+            <p class="method-note" data-payment-unavailable hidden>Payment details will be shared soon.</p>
+          </article>
+        ))}
+      </div>
       <div class="on-day"><span class="envelope" aria-hidden="true">✉</span><div><h3>On the Wedding Day</h3><p>If you'd prefer to give in person, we'll have a wedding card box at our reception for cards and well wishes.</p></div></div>
     </section>
     {traditionalRegistry.enabled && traditionalRegistry.url && <section class="traditional" aria-labelledby="traditional-heading"><h2 id="traditional-heading">Prefer a Traditional Gift?</h2><p>For those who prefer giving a physical gift, we've also put together a small wish list of things we'd love for our home.</p><a class="button" href={traditionalRegistry.url} target="_blank" rel="noopener noreferrer">View Our Gift Wish List <span aria-hidden="true">↗</span></a></section>}
     <section class="closing"><div class="botanical-divider" aria-hidden="true"><i></i><span></span><i></i></div><p>Above all, celebrating with you is what matters most to us. We can't wait to see you on our wedding day!</p><p>With love,<br /><span>Ryan &amp; Janan</span></p></section>
   </div>
   <script>
+    import type { CurrencyCode, RegistryPaymentMethods } from '../data/registry';
+
     const access = new URLSearchParams(window.location.search).get('access');
     const accessMessage = document.querySelector<HTMLElement>('#registry-access-message');
     if (accessMessage && (access === 'invalid' || access === 'unavailable')) {
@@ -47,14 +70,106 @@ import { currencies, experiences, honeymoonPlans, traditionalRegistry } from '..
       accessMessage.hidden = false;
     }
 
+    const revealButton = document.querySelector<HTMLButtonElement>('#reveal-payment');
+    const paymentStatus = document.querySelector<HTMLElement>('#payment-status');
+    const paymentCards = document.querySelectorAll<HTMLElement>('[data-payment-currency]');
+
+    if (revealButton && paymentStatus) {
+      let revealed = false;
+      let pendingRequest: AbortController | undefined;
+
+      const clearPaymentDetails = () => {
+        for (const card of paymentCards) {
+          card.querySelectorAll<HTMLElement>('[data-payment-details], [data-payment-link], [data-payment-unavailable]').forEach((element) => { element.hidden = true; });
+          card.querySelectorAll<HTMLElement>('[data-payment-field]').forEach((field) => { field.textContent = ''; });
+          card.querySelector('[data-payment-link]')?.removeAttribute('href');
+        }
+        revealed = false;
+        revealButton.textContent = 'View payment details';
+        revealButton.setAttribute('aria-expanded', 'false');
+        paymentStatus.textContent = '';
+      };
+
+      revealButton.addEventListener('click', async () => {
+        if (revealed) {
+          clearPaymentDetails();
+          return;
+        }
+
+        const controller = new AbortController();
+        pendingRequest = controller;
+        revealButton.disabled = true;
+        paymentStatus.textContent = 'Checking your invitation…';
+        try {
+          const response = await fetch('/api/registry', {
+            credentials: 'same-origin',
+            cache: 'no-store',
+            signal: controller.signal,
+          });
+          if (response.status === 401) {
+            paymentStatus.textContent = 'Please open your personal invitation link from our email, then return here to view payment details. If you need a new link, just get in touch.';
+            return;
+          }
+          if (!response.ok) throw new Error('Unable to load payment details');
+          const { methods } = await response.json() as { methods: RegistryPaymentMethods };
+          if (controller.signal.aborted) return;
+          if (!Object.keys(methods).length) {
+            paymentStatus.textContent = 'Payment details will be shared soon.';
+            return;
+          }
+
+          for (const card of paymentCards) {
+            const method = methods[card.dataset.paymentCurrency as CurrencyCode];
+            const details = card.querySelector<HTMLElement>('[data-payment-details]');
+            const unavailable = card.querySelector<HTMLElement>('[data-payment-unavailable]');
+            const link = card.querySelector<HTMLAnchorElement>('[data-payment-link]');
+            if (details) details.hidden = !method;
+            if (unavailable) unavailable.hidden = !!method;
+            for (const field of card.querySelectorAll<HTMLElement>('[data-payment-field]')) {
+              field.textContent = method?.fields[field.dataset.paymentField ?? ''] ?? '';
+            }
+            if (link && method?.url) {
+              link.href = method.url;
+              link.hidden = false;
+            }
+          }
+
+          revealed = true;
+          revealButton.textContent = 'Hide payment details';
+          revealButton.setAttribute('aria-expanded', 'true');
+          paymentStatus.textContent = 'Payment details are ready.';
+        } catch {
+          if (!controller.signal.aborted) {
+            clearPaymentDetails();
+            paymentStatus.textContent = 'We could not load the payment details right now. Please try again.';
+          }
+        } finally {
+          if (pendingRequest === controller) {
+            pendingRequest = undefined;
+            revealButton.disabled = false;
+          }
+        }
+      });
+
+      window.addEventListener('pagehide', () => {
+        pendingRequest?.abort();
+        pendingRequest = undefined;
+        revealButton.disabled = false;
+        clearPaymentDetails();
+      });
+    }
+
     document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
       button.addEventListener('click', async () => {
+        const value = button.closest('dd')?.querySelector('[data-payment-field]')?.textContent;
+        if (!value) return;
         try {
-          await navigator.clipboard.writeText(button.dataset.copy || '');
+          await navigator.clipboard.writeText(value);
           button.textContent = 'Copied';
           window.setTimeout(() => { button.textContent = 'Copy'; }, 2000);
         } catch {
           button.textContent = 'Select text to copy';
+          window.setTimeout(() => { button.textContent = 'Copy'; }, 2000);
         }
       });
     });
@@ -62,4 +177,12 @@ import { currencies, experiences, honeymoonPlans, traditionalRegistry } from '..
 </Layout>
 <style>
   .registry{width:min(100% - 40px,1072px);margin:auto;padding:100px 0 30px} h1,h2,h3,p{margin-top:0} h1,h2,h3{font-weight:400;color:var(--green)} h1,h2{font-family:var(--font-headline)} h1{font-size:clamp(3rem,7vw,5rem);line-height:1.05;margin-bottom:18px} h2{font-size:clamp(2.35rem,4vw,3.5rem);margin-bottom:22px} h3{font-family:var(--font-headline);font-size:1.55rem} p{line-height:1.75} .intro,.section-heading,.closing,.traditional{text-align:center} .eyebrow{font-family:var(--font-label);text-transform:uppercase;letter-spacing:.16em;font-size:.68rem;font-weight:700;color:var(--green-soft);margin-bottom:18px} .subtitle{font-size:1.2rem;color:var(--muted);font-style:italic}.intro-copy{max-width:740px;margin:32px auto 0;font-size:1.08rem}.intro-copy p{margin-bottom:1.1em}.honeymoon,.giving{margin-top:110px}.section-heading{max-width:700px;margin:0 auto 42px}.section-heading>p:last-child{color:var(--muted)}.experience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.experience{background:white;border:1px solid var(--line)}.experience img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.experience div{padding:23px 20px}.experience h3{font-size:1.3rem;margin-bottom:8px}.experience p{font-size:.94rem;color:var(--muted);margin:0;line-height:1.5}.experience-note,.details-note{text-align:center;color:var(--muted);font-style:italic;font-size:.95rem;margin:22px 0 0}.currency-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.currency{background:#fff;border:1px solid var(--line);padding:30px;box-shadow:var(--surface-shadow)}.currency-code{display:inline-block;font:700 .68rem var(--font-label);letter-spacing:.13em;color:var(--green);border:1px solid var(--gold);padding:8px 10px;margin-bottom:20px}.currency h3{margin-bottom:8px}.holder{color:var(--muted);font-size:.94rem}.currency dl{margin:24px 0 0}.currency dl>div{border-top:1px solid var(--line);padding:12px 0}.currency dt{font:600 .68rem var(--font-label);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}.currency dd{margin:0;display:flex;justify-content:space-between;gap:8px;overflow-wrap:anywhere}.copy{background:none;border:0;text-decoration:underline;color:var(--green);cursor:pointer;font-size:.75rem}.copy:focus-visible,.button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}.on-day{max-width:700px;margin:52px auto 0;padding:30px;display:flex;align-items:center;gap:24px;background:var(--paper-deep);border:1px solid var(--line)}.on-day h3{margin-bottom:8px}.on-day p{margin:0}.envelope{font-size:2.5rem;color:var(--green)}.traditional{max-width:650px;margin:100px auto 0}.button{display:inline-block;background:var(--green);color:white;font:700 .7rem var(--font-label);letter-spacing:.08em;text-transform:uppercase;padding:16px 22px;margin-top:12px}.closing{max-width:650px;margin:100px auto 0}.closing .botanical-divider{margin-bottom:30px}.closing span{font:400 1.8rem var(--font-headline);color:var(--green)}@media(max-width:850px){.experience-grid{grid-template-columns:repeat(2,1fr)}.currency-grid{grid-template-columns:1fr}.currency{padding:26px}}@media(max-width:520px){.registry{padding-top:70px}.honeymoon,.giving{margin-top:75px}.experience-grid{gap:12px}.experience div{padding:16px 12px}.experience h3{font-size:1.12rem}.experience p{font-size:.86rem}.on-day{align-items:flex-start;padding:24px;gap:16px}.closing{margin-top:70px}}
+</style>
+<style>
+  .payment-controls { max-width: 700px; margin: 0 auto 32px; text-align: center; }
+  .payment-controls .details-note:empty { margin: 0; }
+  .reveal-payment { border: 0; cursor: pointer; margin-top: 0; }
+  .reveal-payment:disabled { opacity: .65; cursor: wait; }
+  .method-note { color: var(--muted); font-size: .94rem; margin: 18px 0 0; }
+  .currency [hidden] { display: none; }
 </style>

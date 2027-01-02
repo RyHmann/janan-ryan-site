@@ -47,6 +47,30 @@ Apply this migration to the target Supabase database and deploy the matching app
 together. Earlier application versions depend on the removed column and RPC signature. Verify
 an existing invitation, a new invitation, the guest CSV import, and a revoked link after rollout.
 
+## Gift registry payment configuration
+
+Set the following server-only environment variables in Vercel's project settings for Production.
+Use dummy values in Preview or local development when testing the registry.
+
+| Environment variable | Value |
+| --- | --- |
+| `REGISTRY_GBP_ACCOUNT_NAME` | UK bank account holder name |
+| `REGISTRY_GBP_SORT_CODE` | UK sort code |
+| `REGISTRY_GBP_ACCOUNT_NUMBER` | UK account number |
+| `REGISTRY_NZD_ACCOUNT_NAME` | NZ bank account holder name |
+| `REGISTRY_NZD_ACCOUNT_NUMBER` | NZ bank account number |
+| `REGISTRY_VENMO_USERNAME` | Venmo username, with or without `@` |
+
+Keep the account numbers as text to preserve leading zeros, and set all fields for each bank
+account before sharing it. Leave the variables blank for any method that is still being prepared.
+The registry will display the configured methods after validating a guest session through
+`GET /api/registry`. Keep actual payment values out of public content files and Git.
+
+Deploy after adding or changing variables so the function uses the new configuration. Verify
+that a private browser window receives `401` from `/api/registry`, and that an existing invitation
+allows the guest to reveal and copy the intended payment details. Payment details responses use
+`Cache-Control: private, no-store`.
+
 ## Production cutover
 
 1. Add `jananandryan.info` (and `www` if it is used) in the Vercel project.
