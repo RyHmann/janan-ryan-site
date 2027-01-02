@@ -34,7 +34,7 @@ const images = {
 <Layout title="Janan & Ryan | Wellington wedding" description="Everything you need for Janan and Ryan’s Wellington wedding.">
 {accessMessage && <p class="access-message" role="status">{accessMessage}</p>}
 <section class="hero"><img src={images.hero} alt="Wellington Cable Car" /><div class="hero-overlay"><h1>Janan <span>&</span> Ryan</h1><p class="hero-date">{date}</p><p class="hero-location">Wellington, New Zealand</p></div></section>
-<section class="intro"><h2>Your guide to our wedding</h2><p>Here you’ll find everything you need for the wedding day, alongside travel advice, accommodation offers and our personal recommendations for exploring Wellington.</p><div class="botanical-divider" aria-hidden="true"><i></i><span></span><i></i></div></section>
+<section class="intro"><h2>Your guide to our wedding</h2><p>Here you’ll find everything you need for the wedding day, alongside travel advice, accommodation offers and our personal recommendations for exploring Wellington</p><div class="botanical-divider" aria-hidden="true"><i></i><span></span><i></i></div></section>
 <section class="split" aria-labelledby="day-overview-heading">
   <div class="programme">
     <h2 id="day-overview-heading">The wedding day <span>at a glance</span></h2>
@@ -115,7 +115,6 @@ const images = {
     gap: 0.5em;
     margin-top: 0.25em;
     font-size: 0.61em;
-    color: var(--rose);
   }
   .programme h2 span::before,
   .programme h2 span::after {
@@ -170,7 +169,6 @@ const images = {
     grid-area: time;
     text-align: right;
     font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.25 var(--font-headline);
-    color: #5c1127;
     -webkit-text-stroke: 0.015em currentColor;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -185,7 +183,7 @@ const images = {
   .event-details p {
     margin: 6px 0 0;
     font: 400 1.05rem/1.35 var(--font-body);
-    color: var(--muted);
+    color: var(--ink);
     text-wrap: balance;
   }
   .programme a {
