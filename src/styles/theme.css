@@ -24,7 +24,7 @@
   --paper: #f7faf7;
   --paper-deep: #eef1ed;
   --ink: #191c1b;
-  --muted: #52605b;
+  --muted: var(--ink);
   --green: #004636;
   --green-soft: #0f5f4c;
   --peach: #fedbce;
