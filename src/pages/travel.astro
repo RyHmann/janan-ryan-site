@@ -20,8 +20,7 @@ import DiscountCode from "../components/DiscountCode.astro";
 
     <section class="before-travel" aria-labelledby="before-travel-heading">
       <div class="section-heading">
-        <h2 id="before-travel-heading">Before You Travel</h2><span
-          aria-hidden="true"></span>
+        <h2 id="before-travel-heading">Before You Travel</h2>
       </div>
       <div class="travel-grid">
         <article>
@@ -37,11 +36,57 @@ import DiscountCode from "../components/DiscountCode.astro";
           >
         </article>
         <article>
-          <h3>Flights and layovers</h3><p>
-            You’ll likely fly into Auckland before continuing on a domestic
-            flight to Wellington. The Auckland-to-Wellington flight is about an
-            hour; leave plenty of time to transfer between the international and
-            domestic terminals.
+          <h3>Biosecurity: know what <em>not</em> to pack</h3><p>
+            New Zealand takes biosecurity very seriously to protect its unique
+            environment. Before packing, make sure to check <a
+              href="https://www.customs.govt.nz/travel-to-and-from-new-zealand/prohibited-and-restricted-items"
+              target="_blank"
+              rel="noreferrer"
+              >what you can and can’t bring into the country</a
+            > (such as fresh food, non-NZ honey, or certain snacks). Prohibited
+            goods, even brought in accidentally, carry a fine of $400 (NZD).
+          </p>
+        </article>
+        <article class="layover-advice">
+          <h3>Advice if you're planning a layover</h3><p>
+            Most codeshare flights will check your luggage straight through to
+            your final destination by default, often without much warning. If
+            you’re planning to enjoy a layover along the way, we strongly suggest
+            you visit the check-in counter at every stop to explicitly confirm
+            that your suitcase is tagged to come off with you, rather than
+            carried on to your end destination.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="arrival-planning" aria-labelledby="arrival-planning-heading">
+      <div class="section-heading">
+        <h2 id="arrival-planning-heading">Arriving in Aotearoa New Zealand</h2>
+      </div>
+      <div class="travel-grid">
+        <article>
+          <h3>Digital declaration</h3><p>
+            All arriving guests must complete the digital landing card, known as
+            the <a
+              href="https://www.travellerdeclaration.govt.nz/"
+              target="_blank"
+              rel="noreferrer"
+              >New Zealand Traveller Declaration (NZTD)</a
+            >, prior to landing. <strong>Please be aware of third-party scams.</strong>
+            The official declaration in New Zealand, like most other countries,
+            is entirely free, so be sure to only use the official site.
+          </p>
+        </article>
+        <article>
+          <h3>Transit: Auckland Terminals</h3><p>
+            If you are transiting via Auckland from overseas (without a layover),
+            you’ll need to transfer from the international terminal to the
+            domestic terminal. The outdoor walk is well signposted with a green
+            line marked along the route and takes around 10–15 minutes.
+            Alternatively, a free shuttle runs every 15 minutes from 5am to 11pm.
+            Catch it from Bus Stop B at the international
+            terminal’s Transport Hub.
           </p>
         </article>
       </div>
@@ -51,7 +96,7 @@ import DiscountCode from "../components/DiscountCode.astro";
       <div class="arrival-copy">
         <div class="title-with-icon">
           <span aria-hidden="true">✦</span><h2 id="arrival-heading">
-            Arriving
+            Wellington Airport to city
           </h2>
         </div>
         <p>
@@ -130,8 +175,9 @@ import DiscountCode from "../components/DiscountCode.astro";
     color: var(--muted);
     margin: 0;
   }
-  .before-travel {
-    margin-bottom: 116px;
+  .before-travel,
+  .arrival-planning {
+    margin-bottom: clamp(64px, 8vw, 88px);
   }
   .travel-grid {
     display: grid;
@@ -143,6 +189,12 @@ import DiscountCode from "../components/DiscountCode.astro";
     background: #fff;
     border: 1px solid #e6d4b84d;
     box-shadow: 0 10px 40px #0f5f4c0d;
+  }
+  .layover-advice {
+    grid-column: 1 / -1;
+  }
+  .layover-advice p {
+    max-width: 78ch;
   }
   .travel-grid h3 {
     font-size: 1.8rem;
@@ -158,7 +210,7 @@ import DiscountCode from "../components/DiscountCode.astro";
     line-height: 1.55;
     margin: 0;
   }
-  .travel-grid a {
+  .travel-grid article > a {
     display: inline-block;
     margin-top: 20px;
     color: var(--green);
@@ -168,6 +220,11 @@ import DiscountCode from "../components/DiscountCode.astro";
     text-decoration: underline;
     text-decoration-color: var(--gold);
     text-underline-offset: 4px;
+  }
+  .travel-grid p a {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .arrival {
     display: grid;
@@ -241,13 +298,6 @@ import DiscountCode from "../components/DiscountCode.astro";
     justify-content: space-between;
     margin-bottom: 42px;
   }
-  .section-heading span {
-    display: block;
-    width: 60px;
-    height: 1px;
-    margin-bottom: 8px;
-    background: var(--gold);
-  }
   .stay-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -292,7 +342,7 @@ import DiscountCode from "../components/DiscountCode.astro";
   .offer-cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 24px;
   }
   .offer-cards article {
     padding: 24px;
@@ -365,7 +415,6 @@ import DiscountCode from "../components/DiscountCode.astro";
     .hotel-offers {
       grid-template-columns: 1fr;
     }
-    .before-travel,
     .arrival {
       margin-bottom: 75px;
     }
