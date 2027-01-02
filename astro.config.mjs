@@ -8,6 +8,9 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
 	site: 'https://jananandryan.info',
 	base: '/',
+	redirects: {
+		'/wellington-guide': { destination: '/travel', status: 301 },
+	},
 	adapter: vercel(),
 	integrations: [mdx(), react()],
 });

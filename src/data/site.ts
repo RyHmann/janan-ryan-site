@@ -1,7 +1,7 @@
 export const navLinks = [
 	{ href: '/', label: 'Home' },
 	{ href: '/wedding-details', label: 'Wedding Details' },
-	{ href: '/wellington-guide', label: 'Travel' },
+	{ href: '/travel', label: 'Travel' },
 	{ href: '/visitors-guide', label: 'Visitors Guide' },
 	{ href: '/registry', label: 'Registry' },
 	{ href: '/rsvp', label: 'RSVP' },
@@ -9,7 +9,7 @@ export const navLinks = [
 
 export const quickLinks = [
 	{
-		href: '/wellington-guide',
+		href: '/travel',
 		label: 'Travel',
 		description: 'Visas, airport connections, and places to stay in Wellington.',
 	},
