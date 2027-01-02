@@ -9,6 +9,7 @@ import { currencies, experiences, honeymoonPlans, traditionalRegistry } from '..
       <h1>Wedding Registry</h1>
       <p class="subtitle">Making memories, rather than collecting things.</p>
       <div class="botanical-divider" aria-hidden="true"><i></i><span></span><i></i></div>
+      <p id="registry-access-message" class="details-note" role="status" hidden></p>
       <div class="intro-copy">
         <p>Having spent the past four years building a home together, we're lucky enough to have most of the things we need (and probably a few too many things we don't!).</p>
         <p>For those who would like to give us a wedding gift, we'd love a contribution towards our honeymoon. From exploring new places and trying incredible food to enjoying a few special experiences together, you'll be helping us make memories as newlyweds.</p>
@@ -37,6 +38,15 @@ import { currencies, experiences, honeymoonPlans, traditionalRegistry } from '..
     <section class="closing"><div class="botanical-divider" aria-hidden="true"><i></i><span></span><i></i></div><p>Above all, celebrating with you is what matters most to us. We can't wait to see you on our wedding day!</p><p>With love,<br /><span>Ryan &amp; Janan</span></p></section>
   </div>
   <script>
+    const access = new URLSearchParams(window.location.search).get('access');
+    const accessMessage = document.querySelector<HTMLElement>('#registry-access-message');
+    if (accessMessage && (access === 'invalid' || access === 'unavailable')) {
+      accessMessage.textContent = access === 'invalid'
+        ? 'This invitation link is invalid or has been revoked. Please reply to our invitation email for help.'
+        : 'We could not verify your invitation right now. Please try opening your personal link again.';
+      accessMessage.hidden = false;
+    }
+
     document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
       button.addEventListener('click', async () => {
         try {

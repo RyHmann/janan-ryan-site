@@ -157,12 +157,15 @@ The repository uses Astro's Vercel serverless adapter for production deployment.
 
 | Path or file | Purpose |
 | --- | --- |
-| `/rsvp/access?token=...` | Validates an invitation token, sets the session cookie, redirects |
+| `/rsvp/access?token=...` | Validates an invitation token, sets the guest session cookie, redirects to RSVP |
+| `/registry/access?token=...` | Validates the same invitation token, sets the guest session cookie, redirects to the registry |
+| `/?token=...` | Validates the same invitation token, sets the guest session cookie, redirects to the homepage |
 | `/rsvp` | Hosts the React RSVP application |
 | `GET /api/rsvp` | Returns the authenticated household and current responses |
 | `POST /api/rsvp` | Validates and atomically saves the complete household response |
 | `src/features/rsvp/RsvpApp.tsx` | React form and guest-side behavior |
 | `src/lib/rsvp/server/session.ts` | Signed session creation and verification |
+| `src/lib/rsvp/server/guest-access.ts` | Shared invitation exchange and active guest session validation |
 | `src/lib/rsvp/server/repository.ts` | Server-only Supabase queries |
 | `supabase/migrations/20260713000000_create_rsvp_schema.sql` | Initial database schema and RPC |
 | `scripts/generate-rsvp-token.mjs` | Produces a raw invitation token and its hash |
@@ -233,9 +236,9 @@ selected.
 4. The access route hashes the supplied value and finds an unrevoked row.
 5. It creates a signed session containing the household UUID, invitation UUID, version, and expiry (90 days by default).
 6. It sets `rsvp_session` as `HttpOnly`, `SameSite=Lax`, path `/`, and `Secure` in production.
-7. It redirects immediately to `/rsvp`, removing the bearer token from the address bar.
-8. Every RSVP API call verifies the HMAC signature and then rechecks the exact invitation row in
-   Supabase. Revoking an invitation therefore invalidates an already-issued session.
+7. It redirects immediately to `/`, `/rsvp` or `/registry`, removing the bearer token from the address bar.
+8. The shared guest authentication helper verifies the HMAC signature and then rechecks the exact
+   invitation row in Supabase. Revoking an invitation therefore invalidates an already-issued session.
 
 The cookie is signed, not encrypted. Its UUID claims are not secrets; tampering is prevented by the
 HMAC. Changing `RSVP_SESSION_SECRET` signs out every household. Invitation links remain valid until
@@ -305,7 +308,7 @@ contact addresses or unrelated personal data on the guest page.
 ## Error behavior
 
 - No valid cookie: API returns `401`; the page asks the visitor to use their personal link.
-- Invalid or revoked access token: redirect to `/rsvp?access=invalid`.
+- Invalid or revoked access token: redirect to the requested page with `?access=invalid`.
 - Temporary database/configuration problem: show a generic unavailable message without internal
   error details.
 - Invalid submission: return a generic completion prompt; detailed database errors remain server-side.
