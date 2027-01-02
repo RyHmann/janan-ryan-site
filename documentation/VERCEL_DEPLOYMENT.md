@@ -33,8 +33,19 @@ Use a Vercel preview URL before changing DNS. Verify:
 - guide pages return successfully;
 - `/rsvp` loads and unauthenticated `GET /api/rsvp` returns `401`;
 - a test invitation sets its secure session cookie, redirects to `/rsvp`, and can save a response;
-- invalid, expired, and revoked invitation links fail safely; and
+- invalid and revoked invitation links fail safely;
+- expired browser sessions can be renewed using the original invitation link; and
 - API responses have `Cache-Control: no-store`.
+
+## Invitation expiry removal
+
+The migration `20270102000000_remove_invitation_expiry.sql` removes the expiry column and replaces
+the bulk invitation import RPC. It preserves existing invitation tokens and revocations, including
+previously expired invitations that were never revoked.
+
+Apply this migration to the target Supabase database and deploy the matching application version
+together. Earlier application versions depend on the removed column and RPC signature. Verify
+an existing invitation, a new invitation, the guest CSV import, and a revoked link after rollout.
 
 ## Production cutover
 

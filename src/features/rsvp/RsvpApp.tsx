@@ -202,7 +202,7 @@ export default function RsvpApp({ accessError }: Props) {
 	if (!household) {
 		const accessMessage =
 			accessError === 'invalid'
-				? 'This RSVP link is invalid or has expired.'
+				? 'This RSVP link is invalid or has been revoked.'
 				: accessError === 'unavailable'
 					? 'The RSVP service is temporarily unavailable.'
 					: error;

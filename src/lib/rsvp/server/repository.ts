@@ -10,7 +10,6 @@ import { getSupabaseAdmin } from './supabase';
 interface InvitationRecord {
 	id: string;
 	household_id: string;
-	expires_at: string;
 	revoked_at: string | null;
 }
 
@@ -44,14 +43,14 @@ export async function findActiveInvitation(tokenHash: string): Promise<Invitatio
 	const supabase = getSupabaseAdmin();
 	const { data, error } = await supabase
 		.from('invitation_tokens')
-		.select('id, household_id, expires_at, revoked_at')
+		.select('id, household_id, revoked_at')
 		.eq('token_hash', tokenHash)
 		.maybeSingle();
 
 	if (error) throw databaseError('Unable to look up invitation', error);
 	if (!data) return null;
 	const invitation = data as InvitationRecord;
-	if (invitation.revoked_at || new Date(invitation.expires_at).getTime() <= Date.now()) return null;
+	if (invitation.revoked_at) return null;
 
 	const { error: updateError } = await supabase
 		.from('invitation_tokens')
@@ -72,7 +71,6 @@ export async function isInvitationSessionActive(
 		.eq('id', invitationId)
 		.eq('household_id', householdId)
 		.is('revoked_at', null)
-		.gt('expires_at', new Date().toISOString())
 		.maybeSingle();
 	if (error) throw databaseError('Unable to validate RSVP session', error);
 	return Boolean(data);

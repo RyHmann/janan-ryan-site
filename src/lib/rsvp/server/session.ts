@@ -20,11 +20,9 @@ export interface RsvpSession {
 export async function createSessionToken(
 	householdId: string,
 	invitationId: string,
-	invitationExpiresAt: string,
 ): Promise<{ token: string; expiresAt: Date }> {
 	const { sessionSecret, sessionTtlDays } = getServerConfig();
-	const ttlExpiry = Date.now() + sessionTtlDays * 24 * 60 * 60 * 1000;
-	const expiresAt = new Date(Math.min(ttlExpiry, new Date(invitationExpiresAt).getTime()));
+	const expiresAt = new Date(Date.now() + sessionTtlDays * 24 * 60 * 60 * 1000);
 	const payload: SessionPayload = {
 		v: 1,
 		householdId,

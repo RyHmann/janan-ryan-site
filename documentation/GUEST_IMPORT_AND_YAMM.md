@@ -20,13 +20,13 @@ Export this tab as a CSV from Google Sheets.
 ## Import and download
 
 1. Sign in at `/admin`.
-2. In **Import guest list and generate links**, choose the CSV and the RSVP expiry date.
-   Every link expires at **11:59 pm New Zealand time** on that date.
+2. In **Import guest list and generate links**, choose the CSV.
+   Each invitation remains valid until manually revoked.
 3. Select **Import & download YAMM CSV**.
 4. Keep the resulting `wedding-yamm-invitations.csv` private and import it into a separate Google
    Sheets mail-merge tab.
 
-The download contains `Household key`, `Household name`, `Email`, `RSVP URL`, expiry, and a blank
+The download contains `Household key`, `Household name`, `Email`, `RSVP URL`, and a blank
 `Send status` column. Use the RSVP URL merge field in YAMM.
 
 The raw invitation URLs are not stored in Supabase. If a download is lost, revoke the applicable

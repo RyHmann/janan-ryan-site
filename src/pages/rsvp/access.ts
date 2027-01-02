@@ -29,7 +29,6 @@ export const GET: APIRoute = async ({ request, cookies }) => {
 		const session = await createSessionToken(
 			invitation.household_id,
 			invitation.id,
-			invitation.expires_at,
 		);
 		setSessionCookie(cookies, session.token, session.expiresAt);
 		return rsvpRedirect(request);

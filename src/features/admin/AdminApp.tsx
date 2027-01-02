@@ -42,7 +42,6 @@ function HouseholdControls({ household, refresh, invite, setInvite }: {
   setInvite: (value: { householdId: string; url: string } | null) => void;
 }) {
   const [email, setEmail] = useState(household.primaryEmail);
-  const [expiresOn, setExpiresOn] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -66,21 +65,20 @@ function HouseholdControls({ household, refresh, invite, setInvite }: {
     <p>Changing the email does not revoke existing links. If a link was sent to the wrong address, revoke it and send a new one.</p>
     <h4>Invitation links</h4>
     {household.invitations.length ? <ul className="admin-invitation-list">{household.invitations.map((item) => {
-      const state = item.revokedAt ? "Revoked" : new Date(item.expiresAt).getTime() <= Date.now() ? "Expired" : "Active";
-      return <li key={item.id}><div><strong>{state}</strong> · expires {dateTime(item.expiresAt)} NZ time<br /><small>Created {dateTime(item.createdAt)}{item.lastUsedAt ? ` · Last used ${dateTime(item.lastUsedAt)}` : " · Not yet used"}</small></div>
+      const state = item.revokedAt ? "Revoked" : "Active";
+      return <li key={item.id}><div><strong>{state}</strong><br /><small>Created {dateTime(item.createdAt)}{item.lastUsedAt ? ` · Last used ${dateTime(item.lastUsedAt)}` : " · Not yet used"}</small></div>
         {state === "Active" && <button className="admin-danger" disabled={busy} onClick={() => {
           if (!window.confirm("Revoke this invitation? Anyone using this link or its session will lose access.")) return;
           void run(async () => { await request(`/invitations?id=${encodeURIComponent(item.id)}`, { method: "DELETE" }); setMessage("Invitation revoked."); await refresh(); });
         }}>Revoke</button>}</li>;
     })}</ul> : <p>No invitation links yet.</p>}
     <form className="admin-control-form" onSubmit={(event) => { event.preventDefault(); void run(async () => {
-      const result = await request<{ url: string }>("/invitations", { method: "POST", body: JSON.stringify({ householdId: household.id, expiresOn }) });
-      setInvite({ householdId: household.id, url: result.url }); setMessage("New invitation created. Existing links remain active until revoked or expired."); window.scrollTo({ top: 0, behavior: "smooth" }); await refresh();
+      const result = await request<{ url: string }>("/invitations", { method: "POST", body: JSON.stringify({ householdId: household.id }) });
+      setInvite({ householdId: household.id, url: result.url }); setMessage("New invitation created. Existing links remain active until revoked."); window.scrollTo({ top: 0, behavior: "smooth" }); await refresh();
     }); }}>
-      <label>New link expiry date<input type="date" required value={expiresOn} onChange={(event) => setExpiresOn(event.target.value)} /></label>
       <button disabled={busy || !!invite}>Generate new link</button>
     </form>
-    <p>Links expire at 11:59 pm New Zealand time. Generate a link, then send it yourself.</p>
+    <p>Links remain active until revoked. Generate a link, then send it yourself.</p>
 
     {message && <p role="status">{message}</p>}{error && <p className="admin-error" role="alert">{error}</p>}
   </section>;
@@ -305,17 +303,11 @@ function Dashboard() {
     onError: (e) => setNotice(e.message),
   });
   const importBatch = useMutation({
-    mutationFn: async ({
-      file,
-      expiresOn,
-    }: {
-      file: File;
-      expiresOn: string;
-    }) => {
+    mutationFn: async (file: File) => {
       const response = await fetch(`${api}/import`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ csv: await file.text(), expiresOn }),
+        body: JSON.stringify({ csv: await file.text() }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
@@ -495,9 +487,8 @@ function Dashboard() {
                 event.preventDefault();
                 const form = new FormData(event.currentTarget);
                 const file = form.get("guestCsv");
-                const expiresOn = String(form.get("expiresOn") ?? "");
                 if (file instanceof File && file.size)
-                  importBatch.mutate({ file, expiresOn });
+                  importBatch.mutate(file);
               }}
             >
               <label>
@@ -506,15 +497,6 @@ function Dashboard() {
                   name="guestCsv"
                   type="file"
                   accept=".csv,text/csv"
-                  required
-                />
-              </label>
-              <label>
-                Link expiry date
-                <input
-                  name="expiresOn"
-                  type="date"
-                  min={new Date().toISOString().slice(0, 10)}
                   required
                 />
               </label>

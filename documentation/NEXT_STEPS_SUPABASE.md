@@ -179,10 +179,10 @@ with new_household as (
   union all
   select id, 'Second Test Guest', 'reception'::public.rsvp_scope, 2 from new_household
 )
-insert into public.invitation_tokens (household_id, token_hash, expires_at)
-select id, 'PASTE_TOKEN_HASH_HERE', now() + interval '180 days'
+insert into public.invitation_tokens (household_id, token_hash)
+select id, 'PASTE_TOKEN_HASH_HERE'
 from new_household
-returning id, household_id, expires_at;
+returning id, household_id;
 ```
 
 Do not create `rsvps` rows manually. The submission function creates them.
@@ -254,7 +254,7 @@ After the end-to-end test succeeds:
 
 Do these only after the test household works:
 
-1. Confirm the RSVP deadline and invitation-token expiry.
+1. Confirm the requested RSVP response date for planning purposes.
 2. Clean the YAMM spreadsheet into one household row plus its known guest rows.
 3. Decide how multiple contact emails for one household should be handled, if any exist.
 4. Build or run a repeatable import that validates duplicate emails and names before writing.
@@ -273,7 +273,7 @@ Do these only after the test household works:
 - [ ] Confirm production uses HTTPS.
 - [ ] Re-run `npm run check` and `npm run build`.
 - [ ] Test a production-only household before sending real invitation URLs.
-- [ ] Confirm an invalid, expired, and revoked link each produces a safe error state.
+- [ ] Confirm invalid and revoked links produce a safe error state, and an expired browser session can be renewed using the original invitation.
 - [ ] Confirm RSVP API responses are not cached by the host or CDN.
 
 ## Troubleshooting
@@ -306,8 +306,7 @@ Investigate the mismatch before running repair commands.
 
 ### Personal link returns invalid
 
-Confirm the raw token—not its hash—is in the URL. Confirm the corresponding hash row has a future
-`expires_at` and a null `revoked_at`.
+Confirm the raw token—not its hash—is in the URL. Confirm the corresponding hash row has a null `revoked_at`.
 
 ## Prompt for a future Codex session
 

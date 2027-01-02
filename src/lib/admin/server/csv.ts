@@ -71,15 +71,4 @@ export function parseGuestImport(csv: string): ImportHousehold[] {
 	return [...households.values()];
 }
 
-export function endOfAucklandDay(date: string): string | null {
-	if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-	const [year, month, day] = date.split('-').map(Number);
-	const localAsUtc = Date.UTC(year, month - 1, day, 23, 59, 59);
-	const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(localAsUtc));
-	const part = (type: string) => Number(parts.find((item) => item.type === type)?.value);
-	const displayedAsUtc = Date.UTC(part('year'), part('month') - 1, part('day'), part('hour'), part('minute'), part('second'));
-	const result = new Date(localAsUtc - (displayedAsUtc - localAsUtc));
-	return Number.isNaN(result.getTime()) ? null : result.toISOString();
-}
-
 export const csvCell = (value: unknown) => `"${String(value ?? '').replaceAll('"', '""')}"`;

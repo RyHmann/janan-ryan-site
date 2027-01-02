@@ -18,7 +18,7 @@ The operational checklist is maintained separately in
 - Record ceremony and reception attendance separately.
 - Collect limited dietary requirements for reception attendees.
 - Collect one optional `Additional Comments` field per household.
-- Let a household revisit and update its response until its invitation expires or is revoked.
+- Let a household revisit and update its response until its invitation is revoked.
 - Keep the existing content-oriented Astro site and use React for the interactive RSVP experience.
 - Use Supabase Studio as the initial administrative interface, then add a focused private dashboard
   when it removes real operational friction.
@@ -221,7 +221,6 @@ selected.
 | `id` | UUID embedded in the signed session, but never used as the bearer secret |
 | `household_id` | Household granted by this invitation |
 | `token_hash` | Unique lowercase SHA-256 hash of the raw token |
-| `expires_at` | Link and session upper expiry bound |
 | `revoked_at` | Setting this invalidates the link and its existing session |
 | `last_used_at` | Most recent successful link exchange |
 | `created_at` | Creation timestamp |
@@ -231,15 +230,16 @@ selected.
 1. `npm run rsvp:token` generates a raw random token and a SHA-256 hash.
 2. Only the hash is inserted into `invitation_tokens`.
 3. The raw token is placed in the household's YAMM merge URL.
-4. The access route hashes the supplied value and finds an unexpired, unrevoked row.
-5. It creates a signed session containing the household UUID, invitation UUID, version, and expiry.
+4. The access route hashes the supplied value and finds an unrevoked row.
+5. It creates a signed session containing the household UUID, invitation UUID, version, and expiry (90 days by default).
 6. It sets `rsvp_session` as `HttpOnly`, `SameSite=Lax`, path `/`, and `Secure` in production.
 7. It redirects immediately to `/rsvp`, removing the bearer token from the address bar.
 8. Every RSVP API call verifies the HMAC signature and then rechecks the exact invitation row in
    Supabase. Revoking an invitation therefore invalidates an already-issued session.
 
 The cookie is signed, not encrypted. Its UUID claims are not secrets; tampering is prevented by the
-HMAC. Changing `RSVP_SESSION_SECRET` signs out every household.
+HMAC. Changing `RSVP_SESSION_SECRET` signs out every household. Invitation links remain valid until
+revoked, so guests can reopen their original link to establish a new session after the cookie expires.
 
 ## Submission rules
 
@@ -299,13 +299,13 @@ but the current name does not change how the opaque secret value functions.
 ### Accepted risk
 
 The access URL is a bearer credential. Forwarding it gives the recipient household access until the
-link is revoked or expires. This is accepted for the low-risk wedding RSVP use case. Do not display
+link is revoked. This is accepted for the low-risk wedding RSVP use case. Do not display
 contact addresses or unrelated personal data on the guest page.
 
 ## Error behavior
 
 - No valid cookie: API returns `401`; the page asks the visitor to use their personal link.
-- Invalid, expired, or revoked access token: redirect to `/rsvp?access=invalid`.
+- Invalid or revoked access token: redirect to `/rsvp?access=invalid`.
 - Temporary database/configuration problem: show a generic unavailable message without internal
   error details.
 - Invalid submission: return a generic completion prompt; detailed database errors remain server-side.
